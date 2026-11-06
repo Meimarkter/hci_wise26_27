@@ -1,0 +1,16 @@
+<!-- After "no": the agent keeps listening. The mic halo pulses at runtime. -->
+<style>
+  .card { flex-direction: row; align-items: center; width: 400; gap: 20; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
+  .halo { width: 70; height: 70; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 35; background-color: #1e3a8a; }
+  .icon { width: 36; height: 36; color: #bfdbfe; }
+  .text { flex-direction: column; gap: 6; width: 258; }
+  .title { color: #f9fafb; font-size: 28; font-weight: 700; }
+  .body { color: #d1d5db; font-size: 21; }
+</style>
+<div class="card">
+  <div id="listen-mic" class="halo"><Mic class="icon"></Mic></div>
+  <div class="text">
+    <span id="listen-title" class="title">-</span>
+    <span id="listen-body" class="body">-</span>
+  </div>
+</div>

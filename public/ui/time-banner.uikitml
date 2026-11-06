@@ -1,0 +1,10 @@
+<!-- Shown briefly during the moderator's time skip. -->
+<style>
+  .banner { flex-direction: row; align-items: center; gap: 12; padding-top: 10; padding-bottom: 10; padding-left: 18; padding-right: 22; border-radius: 30; background-color: #1e3a8a; }
+  .icon { width: 26; height: 26; color: #dbeafe; }
+  .text { color: #ffffff; font-size: 26; font-weight: 700; }
+</style>
+<div class="banner">
+  <Clock class="icon"></Clock>
+  <span id="banner-text" class="text">-</span>
+</div>

@@ -1,0 +1,16 @@
+<!-- Browser (non-XR) start panel: WebXR needs a tap in the headset to start AR. -->
+<style>
+  .card { flex-direction: column; width: 420; gap: 14; padding-top: 30; padding-bottom: 30; padding-left: 30; padding-right: 30; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
+  .title { color: #f9fafb; font-size: 42; font-weight: 700; }
+  .body { color: #d1d5db; font-size: 22; }
+  .btn-icon { width: 26; height: 26; }
+  .btn-label { font-size: 22; font-weight: 600; }
+</style>
+<div class="card">
+  <span id="start-title" class="title">Termini</span>
+  <span id="start-body" class="body">-</span>
+  <Button id="btn-start">
+    <ButtonIcon><RectangleGoggles class="btn-icon"></RectangleGoggles></ButtonIcon>
+    <ButtonLabel id="btn-start-label" class="btn-label">-</ButtonLabel>
+  </Button>
+</div>

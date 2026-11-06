@@ -1,1 +1,193 @@
-# hci_wise26_27
+# Termini – Café-MVP
+
+XR-Prototyp für Usertests auf der **Meta Quest 3** (Passthrough-AR), gebaut mit
+dem [Immersive Web SDK](https://iwsdk.dev). Termini ist ein Agent auf einer
+Smart Glass, der aus „Lass uns mal …“ einen echten Termin macht. Umgesetzt ist
+das Café-Szenario aus dem Storyboard. Die Testperson spricht mit der Testleitung
+(„Tom“), die den Ablauf per Laptop steuert (Wizard of Oz).
+
+- Design: [docs/superpowers/specs/2026-10-30-termini-cafe-mvp-design.md](docs/superpowers/specs/2026-10-30-termini-cafe-mvp-design.md)
+- Umsetzungsplan: [docs/superpowers/plans/2026-10-30-termini-cafe-mvp.md](docs/superpowers/plans/2026-10-30-termini-cafe-mvp.md)
+
+## Testen und Steuern
+
+Für einen Test laufen drei Teile auf dem Laptop bzw. der Brille zusammen:
+
+| Teil | Wo | Adresse |
+|---|---|---|
+| Dev-Server (Relay, Logs) | Laptop, Terminal | `npm run dev` |
+| **Moderator-Seite** (Steuerung durch die Testleitung) | Laptop, normaler Browser | **`https://localhost:8081/moderator.html`** |
+| App (Brillenansicht) | Quest 3 **oder** Emulator-Fenster auf dem Laptop | Quest: `https://<Laptop-IP>:8081/`; Emulator öffnet sich selbst |
+
+Die Moderator-Seite funktioniert **nur, solange `npm run dev` läuft**: Sie
+spricht über den WebSocket des Dev-Servers mit der Brille. Mit `npm run build`
+oder `npm run preview` gibt es keine Steuerung.
+
+### 1. Dev-Server starten
+
+Einmalig `npm install`, dann im Projektordner:
+
+```sh
+npm run dev
+```
+
+Das Terminal offen lassen. Es öffnet sich automatisch ein Chromium-Fenster mit
+der App im Quest-Emulator.
+
+### 2. Moderator-Seite auf localhost öffnen
+
+1. In Chrome, Safari oder Firefox auf dem **Laptop, auf dem `npm run dev` läuft**, öffnen:
+
+   ```
+   https://localhost:8081/moderator.html
+   ```
+
+   Wichtig: `https://`, nicht `http://`. Der Dev-Server läuft nur mit HTTPS.
+
+2. Beim ersten Aufruf warnt der Browser vor dem Zertifikat. Das ist erwartet, weil
+   der Dev-Server ein selbst erzeugtes Zertifikat nutzt. Einmal bestätigen:
+   - **Chrome / Edge:** „Erweitert“, dann „Weiter zu localhost (unsicher)“
+   - **Safari:** „Details einblenden“, dann „diese Website besuchen“, dann mit dem Mac-Passwort bestätigen
+   - **Firefox:** „Erweitert…“, dann „Risiko akzeptieren und fortfahren“
+
+3. Prüfen, dass die Verbindung steht: Oben rechts steht **„Brille verbunden“** in Grün.
+   Die Brille meldet sich alle 2 Sekunden. Steht dort „Brille getrennt“, ist
+   noch keine App-Seite offen (Emulator-Fenster oder Quest) oder der Server läuft nicht.
+
+**Port belegt?** Ist 8081 schon belegt, nimmt Vite automatisch einen anderen
+Port. Die tatsächliche Adresse zeigt:
+
+```sh
+npm run dev:status
+```
+
+Unter `runtimeUrls.local` steht sie, z. B. `https://localhost:8082/`. Dahinter
+`moderator.html` anhängen.
+
+### 3a. Nur am Laptop testen (Emulator)
+
+Gut zum Ausprobieren oder Vorbereiten:
+
+1. Im Emulator-Fenster auf **„AR starten“** bzw. „Enter XR“ klicken.
+2. Auf der Moderator-Seite die Testpersonen-ID eintragen, DE/EN wählen und **Session starten** klicken.
+3. Den Ablauf steuern (siehe Abschnitt 4). Ja/Nein klickst du im Emulator mit dem simulierten Controller auf den Karten. Kopfgesten lassen sich im Emulator kaum nachstellen.
+
+**Beispielraum statt Passthrough:** Im Emulator gibt es kein Kamerabild. Damit
+der Hintergrund in AR nicht leer ist, lädt der Emulator einen virtuellen Raum
+(`home_office`, eingestellt in `iwsdk.config.json` unter `dev.emulator.environment`).
+Der Raum ist nur nach „AR starten“ zu sehen und betrifft die Quest nicht.
+
+- **Umschalten oder ausschalten:** In der Leiste oben im Emulator-Fenster auf
+  den Knopf **„Select emulated environment“** klicken (der Name erscheint
+  beim Darüberfahren mit der Maus). Dort einen anderen Raum wählen
+  oder ganz unten **„None“** zum Ausschalten. Der Emulator merkt sich die Wahl.
+- **Dauerhaft ändern:** In `iwsdk.config.json` den Wert von `environment` ändern
+  (z. B. `open_office`, `conference_room`, `kitchen`, `sunlit_living_room`) oder
+  die Zeile löschen. Ohne die Zeile gibt es auch den Knopf nicht. Der Dev-Server
+  lädt die Änderung von selbst neu.
+
+### 3b. Mit der Quest 3 testen
+
+1. Quest und Laptop im **selben WLAN**.
+2. Die Netzwerkadresse des Laptops mit `npm run dev:status` anzeigen, unter `runtimeUrls.network`, z. B. `https://192.168.0.69:8081/`.
+3. Die Adresse im **Quest-Browser** öffnen, die Zertifikatswarnung bestätigen und im Panel **„AR starten“** antippen. WebXR verlangt diesen einen Tipp in der Brille. Danach steuert die Testleitung alles vom Laptop.
+4. **AR nur auf der Quest starten, nicht zusätzlich im Emulator-Fenster.** Gesteuert wird immer genau die eine App-Seite, die in AR ist. Sind beide oder keine in AR, sperrt die Moderator-Seite ihre Knöpfe und zeigt „App-Seiten offen: AR in genau einer starten“.
+
+### 4. Ablauf auf der Moderator-Seite
+
+1. **Session starten:** mit Testpersonen-ID und Sprache (DE/EN; die Sprache lässt sich jederzeit umschalten).
+2. **„Tom schlägt vor“:** Die Testleitung sagt „Morgen 17 Uhr essen?“ laut und drückt den Knopf. In der Brille erscheint die Erkennen-Karte, nach ca. 2,5 s die Mitdenken-Karte.
+3. Die Testperson antwortet mit **Nicken (ja)** oder **Kopfschütteln (nein)**, oder mit den sichtbaren Ja/Nein-Buttons (Controller-Strahl oder Hand-Pinch).
+4. Nach einem **Nein:** einen Gegenvorschlag wählen, entweder eine Vorlage oder Freitext mit Tag und Uhrzeit. Danach fragt der Agent erneut.
+5. Ist die Endübersicht bestätigt: **„Zeitsprung zum Termintag“**, dann folgt die Erinnerung.
+6. **„Notfall: weiter“** schaltet einen Schritt im Ja-Pfad weiter, z. B. wenn eine Geste nicht erkannt wird.
+7. **„Reset / neue Testperson“** beendet die Session. Dabei wird die CSV geschrieben und die Zusammenfassung angezeigt.
+
+Auf der Moderator-Seite sind immer nur die Knöpfe aktiv, die zur aktuellen
+Phase passen. Die Live-Anzeige zeigt Phase, aktuellen Vorschlag, die zuletzt
+erkannte Geste (mit Ausschlag in Grad) und die Laufzeit.
+
+**Gesten:** Sie zählen nur, wenn eine Frage offen ist und die Person auf die
+Karte schaut. Zustimmendes Nicken im Gespräch mit Tom löst nichts aus. Werden
+Gesten zu selten oder zu leicht erkannt, auf der Moderator-Seite die
+**Gesten-Empfindlichkeit** auf „hoch“ bzw. „niedrig“ stellen.
+
+### 5. Server beenden
+
+Nach dem Test den Dev-Server wieder stoppen:
+
+1. **Session sauber abschließen:** Auf der Moderator-Seite **„Reset / neue Testperson“**
+   klicken, falls noch eine Session läuft. So wird die CSV geschrieben.
+   Die `.jsonl`-Datei ist ohnehin schon vollständig.
+2. **Im Terminal, in dem `npm run dev` läuft,** `Ctrl + C` drücken.
+3. **Prüfen, ob er wirklich aus ist:**
+
+   ```sh
+   npm run dev:status
+   ```
+
+   Dort muss `"running": false` stehen.
+4. **Läuft er noch** (z. B. weil das Terminal geschlossen wurde oder `Ctrl + C`
+   nicht gegriffen hat), über den Projektbefehl beenden. Er stoppt den
+   Dev-Server samt verwaltetem Emulator-Fenster:
+
+   ```sh
+   npm run dev:down
+   ```
+
+5. **Letzter Ausweg,** falls Port 8081 danach noch belegt ist: den Prozess finden und beenden.
+
+   ```sh
+   lsof -i :8081
+   kill <PID>
+   ```
+
+   Die `<PID>` steht in der zweiten Spalte der Ausgabe von `lsof`.
+
+Nach dem Beenden verlieren Moderator-Seite und Brille ihre Verbindung. Das ist
+erwartet. Beim nächsten Test einfach wieder mit Schritt 1 (`npm run dev`) beginnen.
+
+### Wenn etwas hakt
+
+| Problem | Lösung |
+|---|---|
+| Moderator-Seite lädt nicht | Läuft `npm run dev`? Adresse mit `https://` und richtigem Port (`npm run dev:status`). |
+| „Keine Verbindung zum Dev-Server“ auf der Moderator-Seite | Seite wurde nicht über `npm run dev` geöffnet (z. B. über `preview` oder als Datei). Neu über `https://localhost:8081/moderator.html` öffnen. |
+| „Brille getrennt“ | App-Seite (Quest oder Emulator) neu laden; Quest im selben WLAN? |
+| Knöpfe grau | Passt nicht zur aktuellen Phase. Sonst siehe oben: AR in genau einer App-Seite starten. |
+| Quest zeigt keine Seite | Netzwerkadresse statt `localhost` verwenden; die Firewall des Laptops darf Port 8081 nicht blockieren. |
+| `npm run dev` meldet, der Port sei belegt, oder ein alter Server läuft noch | `npm run dev:down`, siehe „Server beenden“. |
+
+## Logs
+
+Jedes Ereignis landet sofort in `logs/<ID>-<Datum>.jsonl` auf dem Laptop. Am Ende
+jeder Session (oder per „CSV erzeugen“) kommt eine `.csv` dazu, und die
+Moderator-Seite zeigt eine Zusammenfassung:
+- Gesamtdauer
+- Zeit bis zur ersten Entscheidung
+- Ablehnungen
+- Anteil Geste / Button / Moderator
+- ignorierte Gesten
+- Notfall-Eingriffe
+
+`logs/` ist nicht im Git.
+
+## Entwicklung
+
+```sh
+npm run typecheck   # TypeScript prüfen
+npm test            # Unit-Tests (Vitest): Ablauf, Gesten, Texte, Logs
+npm run build       # Produktions-Build (Moderator-Steuerung braucht den Dev-Server)
+```
+
+| Bereich | Dateien |
+|---|---|
+| Szenario-Daten (zweisprachig) | `src/scenario/cafe.ts` |
+| Texte DE/EN | `src/i18n/strings.ts` |
+| Ablauf (Zustandsautomat) | `src/flow/flow-machine.ts`, `src/flow/flow-controller.ts` |
+| Kopfgesten | `src/gestures/` |
+| Overlays | `public/ui/*.uikitml`, `src/overlays/` |
+| Laptop ↔ Brille, Logging | `src/net/`, `server/termini-relay-plugin.ts`, `moderator/` |
+
+Vorgemerkt für später: Plakat-Szenario (`source: 'plakat'` als weitere
+Szenario-Datei), weitere Kanäle (E-Mail, WhatsApp), Gruppen ab drei Personen.

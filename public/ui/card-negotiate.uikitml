@@ -1,0 +1,59 @@
+<!-- Phase 3 Absprechen: agents M and T negotiate; then shared vs private and confirm. -->
+<style>
+  .card { flex-direction: column; width: 400; gap: 14; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
+  .agents { flex-direction: row; align-items: center; justify-content: space-between; }
+  .agent { flex-direction: column; align-items: center; gap: 5; width: 90; }
+  .circle { width: 60; height: 60; align-items: center; justify-content: center; border-radius: 30; border-width: 3; border-color: #3b82f6; background-color: #1e293b; }
+  .initial { color: #f9fafb; font-size: 28; font-weight: 700; }
+  .agent-name { color: #9ca3af; font-size: 15; }
+  .middle { flex-direction: column; align-items: center; gap: 8; flex-grow: 1; }
+  .label { color: #9ca3af; font-size: 16; }
+  .pill { color: #ffffff; font-size: 20; font-weight: 700; padding-top: 6; padding-bottom: 6; padding-left: 18; padding-right: 18; border-radius: 20; background-color: #2563eb; }
+  .result { flex-direction: column; gap: 12; }
+  .box { flex-direction: column; gap: 4; padding-top: 12; padding-bottom: 12; padding-left: 16; padding-right: 16; border-radius: 14; border-width: 2; }
+  .shared { border-color: #3b82f6; background-color: #172033; }
+  .private { border-color: #6b7280; background-color: #1c1d22; }
+  .box-head { flex-direction: row; align-items: center; gap: 8; }
+  .box-title { color: #f9fafb; font-size: 19; font-weight: 700; }
+  .line { color: #e5e7eb; font-size: 19; }
+  .muted { color: #9ca3af; font-size: 18; }
+  .lock { width: 20; height: 20; color: #9ca3af; }
+  .confirm { color: #f9fafb; font-size: 22; font-weight: 600; }
+  .buttons { flex-direction: row; gap: 16; }
+  .btn { flex-grow: 1; }
+  .btn-icon { width: 24; height: 24; }
+  .btn-label { font-size: 22; font-weight: 600; }
+</style>
+<div class="card">
+  <div class="agents">
+    <div class="agent"><div class="circle"><span class="initial">M</span></div><span id="neg-agent-m" class="agent-name">-</span></div>
+    <div class="middle">
+      <span id="neg-label" class="label">-</span>
+      <span id="neg-pill" class="pill">-</span>
+    </div>
+    <div class="agent"><div class="circle"><span class="initial">T</span></div><span id="neg-agent-t" class="agent-name">-</span></div>
+  </div>
+  <div id="neg-result" class="result">
+    <div class="box shared">
+      <span id="shared-title" class="box-title">-</span>
+      <span id="shared-time" class="line">-</span>
+      <span id="shared-food" class="line">-</span>
+      <span id="shared-budget" class="line">-</span>
+    </div>
+    <div class="box private">
+      <div class="box-head"><Lock class="lock"></Lock><span id="private-title" class="box-title">-</span></div>
+      <span id="private-body" class="muted">-</span>
+    </div>
+    <span id="neg-confirm" class="confirm">-</span>
+    <div id="neg-buttons" class="buttons">
+      <Button id="btn-yes" class="btn">
+        <ButtonIcon><Check class="btn-icon"></Check></ButtonIcon>
+        <ButtonLabel id="btn-yes-label" class="btn-label">-</ButtonLabel>
+      </Button>
+      <Button id="btn-no" class="btn">
+        <ButtonIcon><X class="btn-icon"></X></ButtonIcon>
+        <ButtonLabel id="btn-no-label" class="btn-label">-</ButtonLabel>
+      </Button>
+    </div>
+  </div>
+</div>

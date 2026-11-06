@@ -1,0 +1,10 @@
+<!-- 0.5 s confirmation that a nod (check) or shake (x) was understood. -->
+<style>
+  .wrap { width: 90; height: 90; align-items: center; justify-content: center; border-radius: 45; background-color: #16181d; border-width: 3; border-color: #374151; }
+  .yes { width: 55; height: 55; color: #22c55e; }
+  .no { width: 55; height: 55; color: #ef4444; }
+</style>
+<div id="fb-root" class="wrap">
+  <Check id="fb-yes" class="yes"></Check>
+  <X id="fb-no" class="no"></X>
+</div>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Termini Moderation</title>
+    <link rel="stylesheet" href="/moderator/moderator.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Termini <span>Moderation</span></h1>
+      <div class="status">
+        <span id="conn" class="badge off">Brille getrennt</span>
+        <span id="xr" class="badge off">AR inaktiv</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Session</h2>
+        <div class="row">
+          <label>Testperson <input id="pid" value="P01" maxlength="24" /></label>
+          <div class="seg" role="group" aria-label="Sprache">
+            <button id="lang-de" class="on" type="button">DE</button>
+            <button id="lang-en" type="button">EN</button>
+          </div>
+          <label>Gesten-Empfindlichkeit
+            <select id="sens">
+              <option value="low">niedrig</option>
+              <option value="medium" selected>mittel</option>
+              <option value="high">hoch</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <button data-cmd="startSession" class="primary" type="button">Session starten</button>
+          <button data-cmd="reset" class="danger" type="button">Reset / neue Testperson</button>
+        </div>
+      </section>
+
+      <section class="card live">
+        <h2>Live</h2>
+        <dl>
+          <dt>Phase</dt><dd id="phase">-</dd>
+          <dt>Vorschlag</dt><dd id="proposal">-</dd>
+          <dt>Letzte Geste</dt><dd id="gesture">-</dd>
+          <dt>Laufzeit</dt><dd id="elapsed">-</dd>
+          <dt>Session</dt><dd id="session">-</dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Ablauf</h2>
+        <div class="row">
+          <button data-cmd="triggerProposal" class="primary" type="button">Tom schlägt vor: „Morgen 17 Uhr essen?“</button>
+          <button data-cmd="timeSkip" type="button">Zeitsprung zum Termintag</button>
+          <button data-cmd="forceNext" class="warn" type="button">Notfall: weiter</button>
+        </div>
+        <h3>Gegenvorschlag nach „Nein“</h3>
+        <div id="alternatives" class="row"></div>
+        <div class="row freetext">
+          <input id="ft-text" placeholder="Freitext, z. B. Kino?" maxlength="40" />
+          <select id="ft-day">
+            <option value="1">Do (morgen)</option>
+            <option value="2">Fr</option>
+            <option value="3" selected>Sa</option>
+            <option value="4">So</option>
+          </select>
+          <input id="ft-time" type="time" value="19:00" />
+          <button id="ft-send" data-cmd="submitFreeText" type="button">Senden</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Log</h2>
+        <div class="row">
+          <button id="export" type="button">CSV erzeugen</button>
+          <span id="logpath" class="muted">-</span>
+        </div>
+        <ol id="log"></ol>
+        <div id="summary" class="summary" hidden></div>
+      </section>
+    </main>
+    <script type="module" src="/moderator/moderator.ts"></script>
+  </body>
+</html>

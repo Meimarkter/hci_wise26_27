@@ -1,0 +1,45 @@
+<!-- Phase 2 Mitdenken: hint (orange) with day load bar and yes/no. -->
+<style>
+  .card { flex-direction: column; width: 400; gap: 12; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 24; border-width: 2.5; border-color: #f59e0b; background-color: #16181d; }
+  .eyebrow { color: #fbbf24; font-size: 18; font-weight: 700; }
+  .title { width: 348; color: #f9fafb; font-size: 32; font-weight: 700; }
+  .body { width: 348; color: #e5e7eb; font-size: 22; }
+  .load { flex-direction: column; gap: 5; margin-top: 4; }
+  .load-label { color: #9ca3af; font-size: 16; }
+  .cells { flex-direction: row; gap: 3; }
+  .cell { width: 21; height: 14; border-radius: 3; background-color: #2a2d35; }
+  .ticks { flex-direction: row; justify-content: space-between; }
+  .tick { color: #6b7280; font-size: 13; }
+  .hint { color: #9ca3af; font-size: 18; margin-top: 4; }
+  .buttons { flex-direction: row; gap: 16; margin-top: 6; }
+  .btn { flex-grow: 1; }
+  .btn-icon { width: 24; height: 24; }
+  .btn-label { font-size: 22; font-weight: 600; }
+</style>
+<div class="card">
+  <span id="think-eyebrow" class="eyebrow">-</span>
+  <span id="think-title" class="title">-</span>
+  <span id="think-body" class="body">-</span>
+  <div id="load" class="load">
+    <span id="load-label" class="load-label">-</span>
+    <div class="cells">
+      <div id="load-h7" class="cell"></div><div id="load-h8" class="cell"></div><div id="load-h9" class="cell"></div>
+      <div id="load-h10" class="cell"></div><div id="load-h11" class="cell"></div><div id="load-h12" class="cell"></div>
+      <div id="load-h13" class="cell"></div><div id="load-h14" class="cell"></div><div id="load-h15" class="cell"></div>
+      <div id="load-h16" class="cell"></div><div id="load-h17" class="cell"></div><div id="load-h18" class="cell"></div>
+      <div id="load-h19" class="cell"></div><div id="load-h20" class="cell"></div><div id="load-h21" class="cell"></div>
+    </div>
+    <div class="ticks"><span class="tick">7:00</span><span class="tick">22:00</span></div>
+  </div>
+  <span id="think-hint" class="hint">-</span>
+  <div class="buttons">
+    <Button id="btn-yes" class="btn">
+      <ButtonIcon><Check class="btn-icon"></Check></ButtonIcon>
+      <ButtonLabel id="btn-yes-label" class="btn-label">-</ButtonLabel>
+    </Button>
+    <Button id="btn-no" class="btn">
+      <ButtonIcon><X class="btn-icon"></X></ButtonIcon>
+      <ButtonLabel id="btn-no-label" class="btn-label">-</ButtonLabel>
+    </Button>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<!-- Phase 1 Erkennen: agent overlay (blue). -->
+<style>
+  .card { flex-direction: column; width: 400; gap: 10; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
+  .eyebrow { color: #60a5fa; font-size: 18; font-weight: 700; }
+  .row { flex-direction: row; align-items: center; justify-content: space-between; }
+  .title { color: #f9fafb; font-size: 32; font-weight: 700; }
+  .icon { width: 34; height: 34; color: #22c55e; }
+  .time { color: #e5e7eb; font-size: 24; }
+  .status { flex-direction: row; }
+  .pill { color: #052e16; font-size: 18; font-weight: 700; padding-top: 4; padding-bottom: 4; padding-left: 12; padding-right: 12; border-radius: 16; background-color: #4ade80; }
+</style>
+<div class="card">
+  <span id="detect-eyebrow" class="eyebrow">-</span>
+  <div class="row">
+    <span id="detect-title" class="title">-</span>
+    <Check class="icon"></Check>
+  </div>
+  <span id="detect-time" class="time">-</span>
+  <div class="status"><span id="detect-status" class="pill">-</span></div>
+</div>

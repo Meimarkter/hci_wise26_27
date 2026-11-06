@@ -1,0 +1,23 @@
+<!-- Phase 5 Erinnerung am Tag: compact, with leave-in progress bar. -->
+<style>
+  .card { flex-direction: column; width: 360; gap: 11; padding-top: 22; padding-bottom: 22; padding-left: 24; padding-right: 24; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
+  .head { flex-direction: row; align-items: center; gap: 10; }
+  .clock { width: 30; height: 30; color: #60a5fa; }
+  .when { color: #f9fafb; font-size: 32; font-weight: 700; }
+  .title { color: #e5e7eb; font-size: 22; }
+  .go { color: #bfdbfe; font-size: 22; font-weight: 700; }
+  .track { width: 310; height: 12; border-radius: 6; background-color: #2a2d35; }
+  .fill { width: 260; height: 12; border-radius: 6; background-color: #3b82f6; }
+  .btn-icon { width: 24; height: 24; }
+  .btn-label { font-size: 22; font-weight: 600; }
+</style>
+<div class="card">
+  <div class="head"><Clock class="clock"></Clock><span id="rem-when" class="when">-</span></div>
+  <span id="rem-title" class="title">-</span>
+  <span id="rem-go" class="go">-</span>
+  <div class="track"><div id="rem-bar-fill" class="fill"></div></div>
+  <Button id="btn-ack">
+    <ButtonIcon><Check class="btn-icon"></Check></ButtonIcon>
+    <ButtonLabel id="btn-ack-label" class="btn-label">-</ButtonLabel>
+  </Button>
+</div>
