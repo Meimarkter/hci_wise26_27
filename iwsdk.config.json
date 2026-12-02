@@ -51,7 +51,9 @@
   "dev": {
     "emulator": {
       "device": "metaQuest3",
-      "environment": "home_office"
+      "environment": "home_office",
+      "injectOnBuild": true,
+      "activation": "always"
     }
   }
 }

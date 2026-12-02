@@ -84,4 +84,6 @@ export interface SummaryMsg {
   session: string;
   path: string;
   summary: SessionSummary;
+  /** Shown instead of the log path, e.g. in static mode where logs are downloads. */
+  note?: string;
 }

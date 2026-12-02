@@ -6,11 +6,29 @@
  */
 
 import { iwsdkDev } from '@iwsdk/vite-plugin-dev';
-import { defineConfig } from 'vite';
+import { type Plugin, defineConfig } from 'vite';
 import { terminiRelay } from './server/termini-relay-plugin';
 
+/**
+ * iwsdk.config.json injects the XR emulator (IWER) into the static build so the
+ * GitHub Pages version runs in a desktop browser. The plugin injects it into
+ * every HTML entry; the moderator page has no XR and should not download it.
+ * Must come after iwsdkDev() so its injected <script> tag is already present.
+ */
+const emulatorOnlyInApp = (): Plugin => ({
+  name: 'termini-emulator-only-in-app',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html, ctx) =>
+      ctx.path.endsWith('moderator.html')
+        ? html.replace(/<script[^>]*src="\/@iwer-injection-runtime"[^>]*><\/script>\s*/u, '')
+        : html,
+  },
+});
+
 export default defineConfig({
-  plugins: [iwsdkDev(), terminiRelay()],
+  plugins: [iwsdkDev(), emulatorOnlyInApp(), terminiRelay()],
   server: { host: '0.0.0.0', port: 8081, open: false },
   build: {
     outDir: 'dist',

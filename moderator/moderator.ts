@@ -14,8 +14,11 @@ import {
   type StateMsg,
   type SummaryMsg,
 } from '../src/net/messages.js';
+import type { HotLike } from '../src/net/bridge.js';
+import { openPort } from '../src/net/channel.js';
 import { enabledCommands } from '../src/net/moderator-rules.js';
 import { cafeScenario } from '../src/scenario/cafe.js';
+import { downloadFile, staticRelayHot } from './static-relay.js';
 
 const PHASE_LABELS: Record<Phase, string> = {
   idle: 'Bereit (keine Session)',
@@ -39,7 +42,9 @@ const $ = <T extends HTMLElement>(id: string): T => {
   return el as T;
 };
 
-const hot = import.meta.hot;
+/** Dev server relay, or (static build, e.g. GitHub Pages) the in-browser relay over BroadcastChannel. */
+const staticPort = import.meta.hot == null ? openPort() : null;
+const hot: HotLike | undefined = import.meta.hot ?? (staticPort == null ? undefined : staticRelayHot(staticPort, downloadFile));
 let lang: Lang = 'de';
 let state: StateMsg | null = null;
 let lastStateAt = 0;
@@ -138,7 +143,7 @@ function showSummary(msg: SummaryMsg): void {
     dl.append(dt, dd);
   }
   box.append(dl);
-  $('logpath').textContent = `${msg.path} (+ .csv)`;
+  $('logpath').textContent = msg.note ?? `${msg.path} (+ .csv)`;
 }
 
 function init(): void {
@@ -175,6 +180,7 @@ function init(): void {
     $('phase').textContent = 'Keine Verbindung zum Dev-Server (npm run dev)';
     return;
   }
+  if (staticPort != null) $('static-hint').hidden = false;
   hot.on(EV_STATE, (s: StateMsg) => {
     if (s.sessionId !== state?.sessionId) sessionStartedAt = s.sessionId == null ? null : Date.now();
     state = s;

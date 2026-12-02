@@ -9,6 +9,39 @@ das Café-Szenario aus dem Storyboard. Die Testperson spricht mit der Testleitun
 - Design: [docs/superpowers/specs/2026-10-30-termini-cafe-mvp-design.md](docs/superpowers/specs/2026-10-30-termini-cafe-mvp-design.md)
 - Umsetzungsplan: [docs/superpowers/plans/2026-10-30-termini-cafe-mvp.md](docs/superpowers/plans/2026-10-30-termini-cafe-mvp.md)
 
+## Online-Version (GitHub Pages)
+
+Jeder Push auf `main` baut die App und stellt sie online, ganz ohne Brille und
+ohne `npm run dev`:
+
+- **Moderator-Seite:** <https://meimarkter.github.io/hci_wise26_27/moderator.html>
+- **App:** <https://meimarkter.github.io/hci_wise26_27/> (über den Link im gelben Hinweis der Moderator-Seite öffnen)
+
+So probierst du den Ablauf aus:
+
+1. Moderator-Seite öffnen und im gelben Hinweis auf **„App in neuem Tab öffnen“** klicken.
+2. Im App-Tab **„AR starten“** klicken. Am Laptop läuft dort der Quest-Emulator
+   (IWER, die Browser-Nachbildung einer Quest) mit virtuellem Raum; Ja/Nein klickst
+   du mit dem simulierten Controller auf den Karten.
+3. Zurück im Moderator-Tab steuern wie unten in Abschnitt 4 beschrieben.
+
+Unterschiede zum Labortest mit `npm run dev`:
+
+- Moderator und App müssen im **selben Browser** offen sein (sie sprechen über
+  `BroadcastChannel` statt über den Dev-Server). Quest und Laptop lassen sich
+  online also nicht koppeln; dafür weiter `npm run dev` nutzen.
+- Das Log liegt nur im Moderator-Tab. **„CSV erzeugen“** lädt CSV und JSONL
+  herunter; nach einem Neuladen des Tabs ist es weg.
+- Auf der Quest selbst läuft die Online-Version mit echtem Passthrough, aber ohne
+  Steuerung durch die Testleitung.
+
+Den Stand eines Pull Requests prüft der Workflow (Typecheck, Tests, Build),
+online geht erst, was auf `main` landet. Lokal lässt sich die Online-Version mit
+`npm run build` und `npm run preview` nachstellen.
+
+**Einmalig einrichten** (nur Repo-Admin): Settings → Pages → Build and deployment
+→ Source: **GitHub Actions**. Workflow: [.github/workflows/pages.yml](.github/workflows/pages.yml).
+
 ## Testen und Steuern
 
 Für einen Test laufen drei Teile auf dem Laptop bzw. der Brille zusammen:
@@ -19,9 +52,10 @@ Für einen Test laufen drei Teile auf dem Laptop bzw. der Brille zusammen:
 | **Moderator-Seite** (Steuerung durch die Testleitung) | Laptop, normaler Browser | **`https://localhost:8081/moderator.html`** |
 | App (Brillenansicht) | Quest 3 **oder** Emulator-Fenster auf dem Laptop | Quest: `https://<Laptop-IP>:8081/`; Emulator öffnet sich selbst |
 
-Die Moderator-Seite funktioniert **nur, solange `npm run dev` läuft**: Sie
-spricht über den WebSocket des Dev-Servers mit der Brille. Mit `npm run build`
-oder `npm run preview` gibt es keine Steuerung.
+Die Moderator-Seite steuert die Quest **nur, solange `npm run dev` läuft**: Sie
+spricht über den WebSocket des Dev-Servers mit der Brille. Mit `npm run build`,
+`npm run preview` oder online steuert sie nur eine App im selben Browser (siehe
+„Online-Version“).
 
 ### 1. Dev-Server starten
 
@@ -152,7 +186,7 @@ erwartet. Beim nächsten Test einfach wieder mit Schritt 1 (`npm run dev`) begin
 | Problem | Lösung |
 |---|---|
 | Moderator-Seite lädt nicht | Läuft `npm run dev`? Adresse mit `https://` und richtigem Port (`npm run dev:status`). |
-| „Keine Verbindung zum Dev-Server“ auf der Moderator-Seite | Seite wurde nicht über `npm run dev` geöffnet (z. B. über `preview` oder als Datei). Neu über `https://localhost:8081/moderator.html` öffnen. |
+| Gelber Hinweis „Online-Version ohne Dev-Server“ auf der Moderator-Seite, obwohl mit der Quest getestet werden soll | Seite wurde nicht über `npm run dev` geöffnet (z. B. online, über `preview` oder als Datei). Neu über `https://localhost:8081/moderator.html` öffnen. |
 | „Brille getrennt“ | App-Seite (Quest oder Emulator) neu laden; Quest im selben WLAN? |
 | Knöpfe grau | Passt nicht zur aktuellen Phase. Sonst siehe oben: AR in genau einer App-Seite starten. |
 | Quest zeigt keine Seite | Netzwerkadresse statt `localhost` verwenden; die Firewall des Laptops darf Port 8081 nicht blockieren. |
@@ -177,7 +211,8 @@ Moderator-Seite zeigt eine Zusammenfassung:
 ```sh
 npm run typecheck   # TypeScript prüfen
 npm test            # Unit-Tests (Vitest): Ablauf, Gesten, Texte, Logs
-npm run build       # Produktions-Build (Moderator-Steuerung braucht den Dev-Server)
+npm run build       # Produktions-Build wie online (mit Quest-Emulator, Steuerung nur im selben Browser)
+npm run preview     # den Build lokal ansehen
 ```
 
 | Bereich | Dateien |
@@ -188,6 +223,7 @@ npm run build       # Produktions-Build (Moderator-Steuerung braucht den Dev-Ser
 | Kopfgesten | `src/gestures/` |
 | Overlays | `public/ui/*.uikitml`, `src/overlays/` |
 | Laptop ↔ Brille, Logging | `src/net/`, `server/termini-relay-plugin.ts`, `moderator/` |
+| Online-Version (ohne Dev-Server) | `src/net/channel.ts`, `moderator/static-relay.ts`, `.github/workflows/pages.yml` |
 
 Vorgemerkt für später: Plakat-Szenario (`source: 'plakat'` als weitere
 Szenario-Datei), weitere Kanäle (E-Mail, WhatsApp), Gruppen ab drei Personen.
