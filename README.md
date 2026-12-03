@@ -152,7 +152,8 @@ kommt an die Pixel hinter der Karte nicht heran. Das Glas ist deshalb zu etwa
 | Schrift | Titel `#1c1c1e`, Text `#3a3a3c`, Nebentext `#636366` (Apple-Grautöne) |
 | Buttons | Horizon-Kit im hellen Farbschema (`"preferredColorScheme": "light"` in `iwsdk.config.json`): `variant="primary"` ist die dunkle Pille für Ja/OK, `variant="secondary"` die helle für Nein |
 | Akzentfarben | **Bernstein** = OnTime gibt einen Hinweis (Mitdenken-Karte: warm getönt, Bernstein-Rand). **Blau** (`#007aff`, Apple-Systemblau) = Agent, Absprache, Route. **Grün** = frei, erledigt. |
-| Bilder | Glaskugeln für die Agents M und T, Foto vom Restaurant, Stadtkarte mit Route |
+| App-Icon | runde Glasscheibe mit Uhr und Kalender, im Status-Chip links und groß im Start-Panel; auch als Favicon der Browserseiten |
+| Bilder | Glaskugeln für die Agents M und T, Foto vom Restaurant, helle Stadtkarte mit Route |
 | Browserseite vor AR | sanfter grauer Verlauf hinter dem Start-Panel (`index.html`), damit das helle Glas nicht auf Weiß verschwindet |
 
 Alle Panels liegen in [`public/ui/*.uikitml`](public/ui), die Texturen in
@@ -168,14 +169,18 @@ sich besser, weniger wirkt gläserner.
 |---|---|
 | `glass-sheen-card.webp` | Lichtreflex auf allen Karten |
 | `glass-sheen-wide.webp` | Lichtreflex auf Status-Chip und Zeit-Banner |
+| `ontime-icon.webp` | App-Icon im Status-Chip und im Start-Panel |
 | `orb-m.webp`, `orb-t.webp` | Glaskugeln der Agents beim Absprechen |
-| `map-route.webp` | Karte in der Endübersicht, Route Uni → Thai Lotus eingezeichnet |
+| `map-route.webp` | helle Karte in der Endübersicht, Route Uni → Thai Lotus eingezeichnet und auf den Ausschnitt um die Route zugeschnitten |
 | `place-thai-lotus.webp` | Foto vom Restaurant in der Endübersicht |
+
+Dazu kommt `public/favicon.png` (64 px, aus dem App-Icon) für `index.html` und
+`moderator.html`.
 
 Die Rohbilder sind mit einer Bild-KI erzeugt und liegen in
 [`design/glass-src/`](design/glass-src) (Prompts siehe dortige README). Daraus
-baut ein Skript die Texturen: Helligkeit wird zu Transparenz, die Kugeln werden
-freigestellt, die Route wird entlang echter Straßen der Karte gezeichnet.
+baut ein Skript die Texturen: Helligkeit wird zu Transparenz, Kugeln und App-Icon
+werden freigestellt, die Route wird entlang echter Straßen der Karte gezeichnet.
 
 ```sh
 pip install pillow numpy

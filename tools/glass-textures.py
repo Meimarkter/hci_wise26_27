@@ -4,8 +4,9 @@
     python tools/glass-textures.py
 
 - Sheens: light on frosted glass -> pure white, brightness as transparency (times SHEEN_*).
-- Orbs: the glass spheres cut out of their black background.
-- Map: the walking route Uni -> Thai Lotus drawn along real streets of the map image.
+- Orbs and app icon: the round glass shapes cut out of their black background; the icon also
+  becomes public/favicon.png.
+- Map (light, Apple-Maps-like): the walking route Uni -> Thai Lotus drawn along real streets.
 - Photo: resized.
 """
 from pathlib import Path
@@ -21,8 +22,12 @@ OUT = ROOT / 'public' / 'ui' / 'img'
 SHEEN_CARD = 0.3
 SHEEN_WIDE = 0.35
 
-# Route in pixels of design/glass-src/map.webp (1600 x 656): Uni bottom left -> Thai Lotus top right.
-ROUTE = [(650, 610), (800, 610), (800, 328), (1264, 328), (1264, 210)]
+# Route in pixels of design/glass-src/map.webp (1600 x 656): Uni bottom left -> along the main
+# street below the park -> up and right -> Thai Lotus top right.
+ROUTE = [(560, 528), (1010, 528), (1010, 328), (1184, 328), (1184, 150)]
+ROUTE_MARGIN = 80  # map pixels kept around the route
+BLUE = (0, 122, 255)  # Apple system blue, as on the panels
+AMBER = (255, 159, 10)
 
 
 def rgb(name):
@@ -80,7 +85,7 @@ def route_map(name):
     for p, q in zip(ROUTE, ROUTE[1:]):
         assert street_share(L, p, q, thr) > 0.9, f'route segment {p}->{q} leaves the streets'
     S = 2  # draw at double size, then scale down for smooth lines
-    base = Image.fromarray((np.clip(a * 0.9, 0, 1) * 255).round().astype(np.uint8), 'RGB')
+    base = Image.fromarray((np.clip(a, 0, 1) * 255).round().astype(np.uint8), 'RGB')
     base = base.resize((base.width * S, base.height * S), Image.LANCZOS).convert('RGBA')
     pts = [(x * S, y * S) for x, y in ROUTE]
 
@@ -89,17 +94,31 @@ def route_map(name):
         for x, y in pts:
             draw.ellipse([x - width / 2, y - width / 2, x + width / 2, y + width / 2], fill=color)
 
+    # The card shows the map only ~0.4 m wide, so lines and dots are drawn thick.
     glow = Image.new('RGBA', base.size, (0, 0, 0, 0))
-    polyline(ImageDraw.Draw(glow), 34 * S, (59, 130, 246, 150))
+    polyline(ImageDraw.Draw(glow), 44 * S, BLUE + (80,))
     base = Image.alpha_composite(base, glow.filter(ImageFilter.GaussianBlur(14 * S)))
+    # Soft shadow under the end points, so the white rings stand out on the light map.
+    shadow = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    ds = ImageDraw.Draw(shadow)
+    for x, y in (pts[0], pts[-1]):
+        ds.ellipse([x - 32 * S, y - 29 * S, x + 32 * S, y + 35 * S], fill=(0, 0, 0, 70))
+    base = Image.alpha_composite(base, shadow.filter(ImageFilter.GaussianBlur(4 * S)))
     line = Image.new('RGBA', base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(line)
-    polyline(d, 11 * S, (96, 165, 250, 255))
-    polyline(d, 4 * S, (219, 234, 254, 255))
-    for (x, y), fill in ((pts[0], (59, 130, 246, 255)), (pts[-1], (251, 191, 36, 255))):  # start blue, goal amber
-        for rad, col in ((17 * S, (255, 255, 255, 255)), (12 * S, fill)):
-            d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=col)
+    polyline(d, 22 * S, BLUE + (255,))
+    polyline(d, 7 * S, (110, 180, 255, 255))
+    for (x, y), fill in ((pts[0], BLUE), (pts[-1], AMBER)):  # start blue, goal amber
+        for rad, col in ((30 * S, (255, 255, 255)), (21 * S, fill)):
+            d.ellipse([x - rad, y - rad, x + rad, y + rad], fill=col + (255,))
     base = Image.alpha_composite(base, line).convert('RGB')
+    # Crop around the route (aspect of the output) so it fills the small map.
+    xs, ys = zip(*ROUTE)
+    h = min(a.shape[0], max(ys) - min(ys) + 2 * ROUTE_MARGIN)
+    w = min(a.shape[1], round(h * 1024 / 420))
+    x0 = min(max((min(xs) + max(xs) - w) // 2, 0), a.shape[1] - w)
+    y0 = min(max((min(ys) + max(ys) - h) // 2, 0), a.shape[0] - h)
+    base = base.crop((x0 * S, y0 * S, (x0 + w) * S, (y0 + h) * S))
     save(base.resize((1024, 420), Image.LANCZOS), name, quality=84)
 
 
@@ -109,6 +128,10 @@ if __name__ == '__main__':
     sheen('sheen-wide.webp', (72, 92, 1932, 440), (768, 144), 'glass-sheen-wide.webp', SHEEN_WIDE)
     orb('orb-m.webp', 511.5, 511.5, 292.5, 'orb-m.webp', 0.92)
     orb('orb-t.webp', 511.5, 511.5, 316.5, 'orb-t.webp', 0.82)
+    orb('icon-ontime.webp', 511.5, 511.5, 360.5, 'ontime-icon.webp', 1.0)
+    icon = Image.open(OUT / 'ontime-icon.webp').convert('RGBA').resize((64, 64), Image.LANCZOS)
+    icon.save(ROOT / 'public' / 'favicon.png', optimize=True)
+    print('favicon.png              64x64')
     route_map('map-route.webp')
     photo = Image.open(SRC / 'place-thai-lotus.webp').convert('RGB').resize((384, 384), Image.LANCZOS)
     save(photo, 'place-thai-lotus.webp', quality=82)

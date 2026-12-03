@@ -11,14 +11,16 @@ Für alle Bilder gilt: kein Text im Bild, keine Logos. Hintergrund reinschwarz
 |---|---|
 | `sheen-card.webp` | Hochformat 4:5 |
 | `sheen-wide.webp` | Panorama 4:1 |
-| `map.webp` | 12:5 |
+| `map.webp` | 12:5 (1600 x 656) |
 | `place-thai-lotus.webp` | quadratisch |
 | `orb-m.webp`, `orb-t.webp` | quadratisch |
+| `icon-ontime.webp` | quadratisch (App-Icon, daraus auch `public/favicon.png`) |
 
-Achtung: Das Skript schneidet mit festen Pixelwerten zu (Glasplatte, Kugelmitte
-und -radius, Route auf den Straßen). Bei einem neuen Bild diese Werte in
-`tools/glass-textures.py` anpassen; die Route prüft das Skript selbst und bricht
-ab, wenn sie neben den Straßen verläuft.
+Achtung: Das Skript schneidet mit festen Pixelwerten zu (Glasplatte, Kugel- und
+Icon-Mitte und -Radius, Route auf den Straßen). Bei einem neuen Bild diese Werte
+in `tools/glass-textures.py` anpassen. Die Route steht dort als `ROUTE`
+(Pixelpunkte auf `map.webp`); das Skript prüft sie selbst und bricht ab, wenn sie
+neben den Straßen verläuft.
 
 ## Prompts
 
@@ -37,7 +39,13 @@ Abstract soft light reflection on a wide strip of frosted glass, seen straight o
 **map.webp**
 
 ```text
-Top-down minimal city map in dark mode, flat vector style like a modern navigation app at night. Dark charcoal city blocks, slightly lighter muted grey streets, a few wider main roads, one small green park slightly right of center near the bottom, a thin deep-blue canal crossing near the top-left corner. Calm, low contrast, even lighting, no 3D perspective. No labels, no text, no street names, no icons, no pins, no route line, no compass, no logo. Wide 12:5 format.
+Top-down minimal city map in light mode, flat vector style like a modern navigation app by day. Light warm-grey city blocks, white streets, a few wider main roads, one small green park slightly right of center near the bottom, a thin light-blue canal near the top-left corner. Calm, low contrast, even lighting, no 3D perspective. No labels, no text, no icons, no pins, no route line, no compass, no logo. Wide 12:5 format.
+```
+
+**icon-ontime.webp**
+
+```text
+Round app icon in the style of Apple visionOS for a calendar assistant: a frosted white glass disc with a soft blue clock-and-calendar symbol floating slightly in front, subtle depth and a specular highlight. Centered on a pure black background, filling 80% of the frame. No text, no letters, no logos. Square 1:1.
 ```
 
 **place-thai-lotus.webp**

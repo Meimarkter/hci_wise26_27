@@ -1,9 +1,11 @@
-<!-- Browser (non-XR) start panel: WebXR needs a tap in the headset to start AR. -->
+<!-- Browser (non-XR) start panel with the app icon: WebXR needs a tap in the headset to start AR. -->
 <style>
   .window { flex-direction: column; align-items: center; gap: 14; }
   .card { flex-direction: column; width: 420; gap: 14; padding-top: 32; padding-bottom: 32; padding-left: 32; padding-right: 32; border-radius: 42; border-width: 1.5; border-color: #ffffffd9; border-bend: 0.6; background-color: #eef0f3cc; }
   .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 42; }
   .bar { width: 76; height: 9; border-radius: 4.5; background-color: #ffffffb8; }
+  .head { flex-direction: row; align-items: center; gap: 16; }
+  .app-icon { width: 76; height: 76; }
   .title { color: #1c1c1e; font-size: 42; font-weight: 700; }
   .body { color: #3a3a3c; font-size: 22; }
   .btn-icon { width: 26; height: 26; }
@@ -12,7 +14,10 @@
 <div class="window">
   <div class="card">
     <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
-    <span id="start-title" class="title">OnTime</span>
+    <div class="head">
+      <img class="app-icon" src="ui/img/ontime-icon.webp" />
+      <span id="start-title" class="title">OnTime</span>
+    </div>
     <span id="start-body" class="body">-</span>
     <Button id="btn-start" variant="primary">
       <ButtonIcon><RectangleGoggles class="btn-icon"></RectangleGoggles></ButtonIcon>
