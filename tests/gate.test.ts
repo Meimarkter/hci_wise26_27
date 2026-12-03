@@ -17,8 +17,10 @@ describe('gesture gate', () => {
   });
 
   it('rejects when looking at the conversation partner instead of the card', () => {
-    expect(CARD_VIEW_MAX_DEG).toBe(12);
-    expect(gestureGate({ ...ok, angleDeg: 15 })).toEqual({ ok: false, reason: 'notLooking' });
+    expect(CARD_VIEW_MAX_DEG).toBe(14); // half the card width
+    // Looking at the partner is the full card azimuth (28 degrees) off the card centre.
+    expect(gestureGate({ ...ok, angleDeg: 28 })).toEqual({ ok: false, reason: 'notLooking' });
+    expect(gestureGate({ ...ok, angleDeg: 13 })).toEqual({ ok: true });
   });
 
   it('rejects a shake when only acknowledging', () => {

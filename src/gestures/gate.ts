@@ -1,11 +1,13 @@
 import type { Vec3Like } from '../overlays/follow-math.js';
+import { CARD_WIDTH_DEG } from '../overlays/view-layout.js';
 
 /**
- * The card sits 15 degrees below the horizon, so looking straight at the
- * conversation partner is ~15 degrees off the card. 12 degrees separates
- * "nodding at the card" from "nodding along in the conversation".
+ * "Looking at the card" means the head points at it: within half the card
+ * width of its centre (the target width in Fitts' law). The card sits right of
+ * the conversation partner, about twice that far from them, so nodding along
+ * in the conversation never counts.
  */
-export const CARD_VIEW_MAX_DEG = 12;
+export const CARD_VIEW_MAX_DEG = CARD_WIDTH_DEG / 2;
 export const ARM_DELAY_MS = 600;
 
 export type GateReason = 'noQuestion' | 'tooEarly' | 'notLooking' | 'shakeNotAllowed';

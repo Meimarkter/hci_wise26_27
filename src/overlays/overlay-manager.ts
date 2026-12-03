@@ -14,6 +14,15 @@ import { type StringKey, t } from '../i18n/strings.js';
 import { departureTime, minutesBetween, timeSkipTime } from '../scenario/time.js';
 import type { Scenario } from '../scenario/types.js';
 import { LazyFollow } from './overlay-components.js';
+import {
+  BANNER_ELEVATION_DEG,
+  CARD_DISTANCE_M,
+  CARD_ELEVATION_DEG,
+  CARD_SCALE,
+  CARD_WIDTH_PX,
+  CHIP_ELEVATION_DEG,
+  cardAzimuthDeg,
+} from './view-layout.js';
 
 type PanelId =
   | 'status-chip'
@@ -44,18 +53,42 @@ interface Panel {
   shownAtMs: number;
 }
 
-/** Placement per panel: metres in front of the head, degrees above/below the horizon. */
-const LAYOUT: Record<PanelId, { distance: number; elevationDeg: number; scale: number; deadzoneDeg: number }> = {
-  'status-chip': { distance: 1.3, elevationDeg: 18, scale: 0.1, deadzoneDeg: 20 },
-  'card-detect': { distance: 1.1, elevationDeg: -15, scale: 0.1, deadzoneDeg: 12 },
-  'card-think': { distance: 1.1, elevationDeg: -15, scale: 0.1, deadzoneDeg: 12 },
-  'card-listen': { distance: 1.1, elevationDeg: -15, scale: 0.1, deadzoneDeg: 12 },
-  'card-negotiate': { distance: 1.1, elevationDeg: -15, scale: 0.1, deadzoneDeg: 12 },
-  'card-summary': { distance: 1.1, elevationDeg: -15, scale: 0.1, deadzoneDeg: 12 },
-  'card-reminder': { distance: 1.1, elevationDeg: -15, scale: 0.1, deadzoneDeg: 12 },
-  'time-banner': { distance: 1.2, elevationDeg: 8, scale: 0.08, deadzoneDeg: 12 },
-  'gesture-feedback': { distance: 1.0, elevationDeg: -15, scale: 0.08, deadzoneDeg: 12 },
-  start: { distance: 1.2, elevationDeg: -8, scale: 0.1, deadzoneDeg: 12 },
+interface Placement {
+  /** Metres from the head. */
+  distance: number;
+  /** Degrees right (+) or left (-) of the conversation partner. */
+  azimuthDeg: number;
+  /** Degrees above (+) or below (-) the horizon. */
+  elevationDeg: number;
+  scale: number;
+}
+
+/** A card `widthPx` UIKit pixels wide, right of the free middle (see view-layout.ts). */
+const card = (widthPx = CARD_WIDTH_PX): Placement => ({
+  distance: CARD_DISTANCE_M,
+  azimuthDeg: cardAzimuthDeg(widthPx),
+  elevationDeg: CARD_ELEVATION_DEG,
+  scale: CARD_SCALE,
+});
+
+/**
+ * Where each panel appears. The middle of the view stays free for the
+ * conversation partner: cards to the right of it, the status chip above the
+ * cards, the time banner above the partner's head.
+ */
+const LAYOUT: Record<PanelId, Placement> = {
+  'status-chip': { ...card(), elevationDeg: CHIP_ELEVATION_DEG },
+  'card-detect': card(),
+  'card-think': card(),
+  'card-listen': card(),
+  'card-negotiate': card(),
+  'card-summary': card(),
+  'card-reminder': card(360),
+  'time-banner': { ...card(), azimuthDeg: 0, elevationDeg: BANNER_ELEVATION_DEG },
+  // In front of the card, same apparent size.
+  'gesture-feedback': { ...card(), distance: 0.9, scale: CARD_SCALE * 0.9 },
+  // Browser page before AR starts: straight ahead, nobody to keep free.
+  start: { distance: 1.2, azimuthDeg: 0, elevationDeg: -10, scale: 0.12 },
 };
 
 const CARD_FOR_PHASE: Partial<Record<Phase, PanelId>> = {
@@ -79,18 +112,19 @@ const BUTTONS: Array<[PanelId, string, ButtonId]> = [
 ];
 
 /**
- * Runtime colours, matching the glass panels in public/ui. The summary map is an
- * image with the route from Uni to Thai Lotus baked in (public/ui/img/map-route.webp).
+ * Runtime colours, matching the frosted glass panels in public/ui (light glass,
+ * dark text, Apple system blue as accent). The summary map is an image with the
+ * route from Uni to Thai Lotus baked in (public/ui/img/map-route.webp).
  */
 const COLORS = {
-  cell: '#3a3530',
-  busy: '#d97706',
-  proposed: '#60a5fa',
-  haloA: '#1e3a8a',
-  haloB: '#2563eb',
+  cell: '#1c1c1e1a',
+  busy: '#ff9f0a',
+  proposed: '#007aff',
+  haloA: '#007aff',
+  haloB: '#5ac8fa',
   // #rrggbbaa: the chip rim stays slightly see-through like the other glass edges.
-  chipActive: '#3b82f6b3',
-  chipIdle: '#6b7280b3',
+  chipActive: '#007affb3',
+  chipIdle: '#8e8e93b3',
 };
 
 const FEEDBACK_MS = 500;
@@ -133,8 +167,8 @@ export class OverlayManager {
       const entity = this.world.createTransformEntity(doc);
       entity.addComponent(LazyFollow, {
         distance: LAYOUT[id].distance,
+        azimuthDeg: LAYOUT[id].azimuthDeg,
         elevationDeg: LAYOUT[id].elevationDeg,
-        deadzoneDeg: LAYOUT[id].deadzoneDeg,
       });
       this.panels.set(id, { id, doc, entity, visible: false, shownAtMs: 0 });
     }

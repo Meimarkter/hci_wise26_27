@@ -1,7 +1,7 @@
 # Rohbilder für den Glas-Look
 
 Mit einer Bild-KI erzeugt. Daraus baut `python tools/glass-textures.py` die
-Texturen in `public/ui/img/` (siehe Haupt-README, Abschnitt „Glas-Look“).
+Texturen in `public/ui/img/` (siehe Haupt-README, Abschnitt „Vision-Pro-Look“).
 Neue Varianten einfach unter demselben Namen ablegen und das Skript laufen lassen.
 
 Für alle Bilder gilt: kein Text im Bild, keine Logos. Hintergrund reinschwarz

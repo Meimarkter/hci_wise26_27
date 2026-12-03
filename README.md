@@ -1,7 +1,7 @@
 # OnTime – Café-MVP
 
 <p align="center">
-  <img src="docs/img/ontime-hero.jpg" width="440" alt="OnTime in der Brille: Status-Chip oben, darunter die Mitdenken-Karte aus Glas mit Ja/Nein">
+  <img src="docs/img/ontime-hero.jpg" width="720" alt="OnTime in der Brille: Die Mitte bleibt frei für das Gegenüber, rechts daneben die Mitdenken-Karte aus hellem Milchglas, darüber der Status-Chip">
 </p>
 
 XR-Prototyp für Usertests auf der **Meta Quest 3** (Passthrough-AR), gebaut mit
@@ -12,8 +12,11 @@ Agenten des Gegenübers ab und erinnert rechtzeitig ans Losgehen.
 
 Umgesetzt ist das Café-Szenario aus dem Storyboard: Die Testperson („Mia“)
 spricht mit der Testleitung („Tom“), die den Ablauf per Laptop steuert
-(Wizard of Oz). Die Oberfläche ist im **Glas-Look** gestaltet, siehe
-[Glas-Look](#glas-look).
+(Wizard of Oz). Die Oberfläche sieht aus wie bei der **Apple Vision Pro**
+(helles Milchglas, siehe [Vision-Pro-Look](#vision-pro-look)) und lässt die
+**Mitte des Sichtfelds frei** für das Gegenüber. Wo und wie groß die Fenster
+erscheinen, ist mit Fitts' Law und Sehwinkeln gerechnet, siehe
+[Anordnung im Sichtfeld](#anordnung-im-sichtfeld).
 
 > OnTime hieß früher **Termini**. Ein paar interne Namen heißen noch so (siehe
 > [Entwicklung](#entwicklung)).
@@ -23,7 +26,8 @@ spricht mit der Testleitung („Tom“), die den Ablauf per Laptop steuert
 
 **Inhalt:**
 [Ablauf in der Brille](#ablauf-in-der-brille) ·
-[Glas-Look](#glas-look) ·
+[Anordnung im Sichtfeld](#anordnung-im-sichtfeld) ·
+[Vision-Pro-Look](#vision-pro-look) ·
 [Online-Version](#online-version-github-pages) ·
 [Testen und Steuern](#testen-und-steuern) ·
 [Logs](#logs) ·
@@ -31,9 +35,10 @@ spricht mit der Testleitung („Tom“), die den Ablauf per Laptop steuert
 
 ## Ablauf in der Brille
 
-Die Karten erscheinen etwa 1,1 m vor der Person, leicht unter der Blickachse,
-damit Toms Gesicht frei bleibt. Sie folgen dem Kopf mit etwas Verzögerung. Oben
-im Blickfeld zeigt ein Status-Chip, dass OnTime zuhört und Tom zugestimmt hat.
+Die Karten erscheinen rechts neben Tom, 1 m entfernt, etwas unter Augenhöhe.
+Die Mitte bleibt frei, so sieht die Testperson Tom im Gespräch ungestört. Zum
+Antworten dreht sie den Kopf zur Karte (die Fotos unten zeigen diesen Blick).
+Über den Karten zeigt ein Status-Chip, dass OnTime zuhört und Tom zugestimmt hat.
 
 <table>
   <tr>
@@ -42,7 +47,7 @@ im Blickfeld zeigt ein Status-Chip, dass OnTime zuhört und Tom zugestimmt hat.
   </tr>
   <tr>
     <td><b>1. Erkennen.</b> OnTime erkennt im Gespräch „Essen mit Tom, morgen 17:00“ und prüft den Kalender: frei.</td>
-    <td><b>2. Mitdenken.</b> Bernsteinfarbenes Glas heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Antwort per Nicken/Kopfschütteln oder Ja/Nein.</td>
+    <td><b>2. Mitdenken.</b> Warm getöntes Glas mit Bernstein-Rand heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Antwort per Nicken/Kopfschütteln oder Ja/Nein.</td>
   </tr>
   <tr>
     <td><img src="docs/img/ontime-listen.jpg" alt="Zuhören nach Nein"></td>
@@ -62,47 +67,99 @@ im Blickfeld zeigt ein Status-Chip, dass OnTime zuhört und Tom zugestimmt hat.
   </tr>
   <tr>
     <td><img src="docs/img/ontime-reminder.jpg" alt="Erinnerung am Termintag"></td>
-    <td></td>
+    <td><img src="docs/img/ontime-layout-photo.jpg" alt="Gesamtbild: Zeit-Banner über Tom, Status-Chip und Erinnerung rechts daneben, Mitte frei"></td>
   </tr>
   <tr>
-    <td><b>5. Erinnerung.</b> Nach dem Zeitsprung („Sonntag, 11:30“) zeigt OnTime, wann man losgehen muss.</td>
-    <td></td>
+    <td><b>5. Erinnerung.</b> Nach dem Zeitsprung („Donnerstag, 16:30“) zeigt OnTime, wann man losgehen muss.</td>
+    <td><b>Gesamtbild.</b> Blick auf Tom (Schreibtisch): Das Zeit-Banner erscheint kurz über seinem Kopf, Status-Chip und Karte stehen rechts daneben, die Mitte bleibt frei.</td>
   </tr>
 </table>
 
 Die Fotos stammen aus dem Quest-Emulator am Laptop. Dort steht ein virtueller
 Raum hinter den Karten; auf der Quest scheint stattdessen die echte Umgebung
-durch das Glas.
+durch das Glas. Tom sitzt in diesen Bildern dort, wo der Schreibtisch steht.
 
-## Glas-Look
+## Anordnung im Sichtfeld
 
-Die Karten sehen aus wie getöntes Milchglas, das im Raum schwebt: durchscheinend,
-mit hellem, leicht gewölbtem Rand und einem weichen Lichtreflex. Die Farbe der
-Phase taucht nur als Akzent auf.
+<p align="center">
+  <img src="docs/img/ontime-layout.svg" width="760" alt="Skizze des Sichtfelds: Mitte ±14° frei für Tom, Karte 28° breit rechts daneben, Status-Chip und Zeit-Banner oben">
+</p>
 
-**Grenze von WebXR:** Echter Weichzeichner hinter dem Glas (wie bei Apple) geht
-nicht. Die Quest blendet das Kamerabild erst nach der App ein, die App kommt an
-die Pixel hinter der Karte nicht heran. Deshalb ist die Fläche dunkel getönt und
-nur etwa zu einem Viertel durchsichtig: So bleibt der Text auch vor einem hellen
-Fenster lesbar.
+Die Mitte des Sichtfelds gehört dem Gegenüber, OnTime legt alles daneben und
+darüber. Größen und Abstände sind in **Sehwinkeln** gerechnet, nicht in Pixeln:
+In der Brille zählt nur, wie groß etwas im Blickfeld erscheint. Die Zahlen stehen
+an einer Stelle, [`src/overlays/view-layout.ts`](src/overlays/view-layout.ts).
+
+| Was | Wert | Warum |
+|---|---|---|
+| Freie Mitte | ±14° | Kopf und Schultern von Tom (~45 cm) sind bei Café-Abstand (~1 m) etwa ±13° breit. |
+| Abstand der Karten | 1,0 m | Vor Tom statt hinter ihm: Passthrough verdeckt nichts, eine Karte „hinter“ Tom würde trotzdem über ihn gezeichnet. Meta rät für Strahl-Bedienung zu mindestens 1 m und von 0,5 bis 0,8 m ab. |
+| Kartenbreite W | 28°, also 0,5 m bei 1 m | So breit wie möglich (Fitts, siehe unten), begrenzt durch die bequeme Kopfdrehung. |
+| Kartenmitte A | 28° rechts von Tom | Die innere Kante liegt genau am Rand der freien Mitte: A = 14° + W/2. |
+| Höhe der Karten | Mitte 8° unter dem Horizont | Im Sitzen ruht der Blick leicht unterhalb. Den Kopf senken ist bequemer als heben (bequem: 12° runter, 20° hoch). |
+| Status-Chip, Zeit-Banner | 18° über dem Horizont | Chip über den Karten, Banner über Toms Kopf (der reicht etwa ±7°). |
+| Schrift | kleinste 14 px, Versalhöhe ≈ 0,7° | Microsoft nennt 0,65° bis 0,8° als gut lesbar. Vorher lag die kleinste Schrift bei 0,47°. |
+
+**Fitts' Law** sagt, wie schwer ein Ziel zu treffen ist:
+ID = log₂(A / W + 1) Bit, mit A als Abstand zum Ziel und W als Zielbreite. Beim
+Drehen des Kopfes zählen beide als Winkel. Weil die Karte nicht in die freie
+Mitte darf, gilt A = 14° + W/2 und damit ID = log₂(14° / W + 1,5): Je breiter die
+Karte, desto leichter das Ziel. Mit W = 28° ist ID = 1 Bit, die Kartenmitte liegt
+bei 28° und damit noch in der bequemen Kopfdrehung von 30°. Vorher (Karte 15°
+unter der Blickachse, 21° breit) war ID ≈ 0,8 Bit, aber die Karte lag mitten
+vor Toms Oberkörper.
+
+**Gesten zählen nur beim Blick auf die Karte:** Der Kopf zeigt höchstens W/2 =
+14° neben die Kartenmitte, also auf das Ziel im Sinne von Fitts. Schaut die
+Person Tom an, sind es 28°, zustimmendes Nicken im Gespräch löst also nichts
+aus. Vorher lagen zwischen beiden Fällen nur 3° (15° gegen 12°).
+
+**Mitgehen:** Alle Panels hängen an einer gemeinsamen Richtung, der zu Tom. Der
+Blick zur Karte schiebt sie nicht weg. Erst wenn der Kopf 15° über die Karte
+hinaus oder auf der anderen Seite über Tom hinaus dreht, wandern alle Panels
+weich mit.
+
+[`tests/view-layout.test.ts`](tests/view-layout.test.ts) prüft die Rechnung und
+dass keine Schrift in den Panels unter 0,65° fällt.
+
+Quellen:
+[Fitts' Law](https://en.wikipedia.org/wiki/Fitts%27s_law) (Shannon-Form nach MacKenzie),
+[Microsoft Mixed Reality: Typografie](https://learn.microsoft.com/en-us/windows/mixed-reality/design/typography),
+[Meta Horizon: Hand-Interaktion](https://developers.meta.com/vr/design/hands-3d-best-practices/),
+bequeme Kopfdrehung nach Alex Chu (Samsung, 2014), zusammengefasst bei
+[Dummies](https://www.dummies.com/article/virtual-reality-design-principles-starting-up-user-attention-and-comfort-zones-256440).
+
+## Vision-Pro-Look
+
+Die Fenster sehen aus wie bei der Apple Vision Pro: helles Milchglas mit dunkler
+Schrift, hellem Rand, großen Rundungen und dem typischen Fenstergriff darunter.
+Farbe taucht nur als Akzent auf.
+
+**Grenze von WebXR:** Den echten Weichzeichner hinter dem Glas (wie bei Apple)
+gibt es nicht. Die Quest blendet das Kamerabild erst nach der App ein, die App
+kommt an die Pixel hinter der Karte nicht heran. Das Glas ist deshalb zu etwa
+78 % deckend: Der Raum scheint durch, lenkt aber nicht vom Text ab.
 
 ### Bausteine
 
 | Baustein | Umsetzung |
 |---|---|
-| Glasfläche | dunkel getönt, 74 % deckend: `background-color: #0c111bbd` |
-| Glasrand | 1,5 dick, weiß mit 32 % (`border-color: #ffffff52`), `border-bend: 0.5` wölbt die Kante |
+| Glasfläche | helles Milchglas, 78 % deckend: `background-color: #eef0f3c7` |
+| Glasrand | 1,5 dick, weiß mit 85 % (`border-color: #ffffffd9`), `border-bend: 0.6` wölbt die Kante |
 | Lichtreflex | `<img class="sheen">` füllt als erstes Kind die ganze Karte (`position-type: absolute`, `width/height: 100%`), Text und Buttons liegen darüber |
-| Ecken | Radius 32 bei Karten; Chip, Banner und Pillen ganz rund |
-| Buttons | Horizon-Kit: `variant="primary"` für Ja/OK (helle Pille), `variant="secondary"` für Nein (Glas) |
-| Akzentfarben | **Bernstein** = OnTime gibt einen Hinweis (Mitdenken-Karte: warm getöntes Glas, Bernstein-Rand). **Blau** = Agent, Absprache, Route. **Grün** = erledigt. |
-| Bilder | Glaskugeln für die Agents M und T, Foto vom Restaurant, dunkle Stadtkarte mit Route |
+| Ecken | Radius 40 bei Karten wie bei visionOS-Fenstern; Chip, Banner und Pillen ganz rund |
+| Fenstergriff | kleiner weißer Balken unter jeder Karte (`.bar`), nur Optik |
+| Schrift | Titel `#1c1c1e`, Text `#3a3a3c`, Nebentext `#636366` (Apple-Grautöne) |
+| Buttons | Horizon-Kit im hellen Farbschema (`"preferredColorScheme": "light"` in `iwsdk.config.json`): `variant="primary"` ist die dunkle Pille für Ja/OK, `variant="secondary"` die helle für Nein |
+| Akzentfarben | **Bernstein** = OnTime gibt einen Hinweis (Mitdenken-Karte: warm getönt, Bernstein-Rand). **Blau** (`#007aff`, Apple-Systemblau) = Agent, Absprache, Route. **Grün** = frei, erledigt. |
+| Bilder | Glaskugeln für die Agents M und T, Foto vom Restaurant, Stadtkarte mit Route |
+| Browserseite vor AR | sanfter grauer Verlauf hinter dem Start-Panel (`index.html`), damit das helle Glas nicht auf Weiß verschwindet |
 
 Alle Panels liegen in [`public/ui/*.uikitml`](public/ui), die Texturen in
 [`public/ui/img/`](public/ui/img).
 
 **Deckkraft anpassen:** Die letzten zwei Stellen der Farbe sind die Deckkraft
-(`bd` = 74 %, `cc` = 80 %, `e6` = 90 %, `ff` = deckend). Mehr Deckkraft liest
+(`c7` = 78 %, `d1` = 82 %, `e6` = 90 %, `ff` = deckend). Mehr Deckkraft liest
 sich besser, weniger wirkt gläserner.
 
 ### Texturen
@@ -244,17 +301,17 @@ Gilt nur am Laptop (Dev-Server und Online-Version), solange AR läuft. Auf der Q
 
 | Aktion | So geht's |
 | --- | --- |
-| Ja/Nein drücken | Mit der Maus auf den Button klicken. Der rechte Controller zeigt immer genau auf den Mauszeiger. |
+| Ja/Nein drücken | Mit der Maus auf den Button klicken. Der rechte Controller zeigt immer genau auf den Mauszeiger. Liegt die Karte am Rand, vorher mit Shift + Maus hindrehen. |
 | Kopf drehen | **Shift** gedrückt halten und die Maus bewegen (ohne Klick). |
-| Nicken / Kopfschütteln | Mit Shift + Maus zuerst nach unten auf die Karte schauen (sie liegt 15° unter der Blickachse, gezählt wird nur bis 12°). Dann mit Shift zügig ein kurzes Stück (etwa 80 Pixel) runter und wieder hoch (Nicken) oder rechts-links-rechts (Schütteln). |
+| Nicken / Kopfschütteln | Mit Shift + Maus zuerst nach rechts auf die Karte schauen, etwa 200 Pixel (sie liegt 28° rechts, gezählt wird bis 14° neben ihrer Mitte). Dann mit Shift zügig ein kurzes Stück (etwa 80 Pixel) runter und wieder hoch (Nicken) oder rechts-links-rechts (Schütteln). |
 | Controller-Gizmos der DevUI verschieben | **Alt** + Klicken/Ziehen, wie bisher ohne Alt. |
 
 **Beispielraum statt Passthrough:** Im Emulator gibt es kein Kamerabild. Damit
 der Hintergrund in AR nicht leer ist, lädt der Emulator einen virtuellen Raum
 (`home_office`, eingestellt in `iwsdk.config.json` unter `dev.emulator.environment`).
 Der Raum ist nur nach „AR starten“ zu sehen und betrifft die Quest nicht. Er ist
-auch gut, um den Glas-Look zu prüfen: Das helle Fenster hinter den Karten ist
-der schwierigste Fall für die Lesbarkeit.
+auch gut, um den Glas-Look zu prüfen: Dunkle Möbel und die Lampe hinter den
+Karten sind der schwierigste Fall für die Lesbarkeit.
 
 - **Umschalten oder ausschalten:** In der Leiste oben im Emulator-Fenster auf
   den Knopf **„Select emulated environment“** klicken (der Name erscheint
@@ -287,7 +344,8 @@ Phase passen. Die Live-Anzeige zeigt Phase, aktuellen Vorschlag, die zuletzt
 erkannte Geste (mit Ausschlag in Grad) und die Laufzeit.
 
 **Gesten:** Sie zählen nur, wenn eine Frage offen ist und die Person auf die
-Karte schaut. Zustimmendes Nicken im Gespräch mit Tom löst nichts aus. Werden
+Karte rechts neben Tom schaut. Zustimmendes Nicken im Gespräch mit Tom löst
+nichts aus (siehe [Anordnung im Sichtfeld](#anordnung-im-sichtfeld)). Werden
 Gesten zu selten oder zu leicht erkannt, auf der Moderator-Seite die
 **Gesten-Empfindlichkeit** auf „hoch“ bzw. „niedrig“ stellen.
 
@@ -344,7 +402,8 @@ erwartet. Beim nächsten Test einfach wieder mit Schritt 1 (`npm run dev`) begin
 | Quest zeigt keine Seite | Netzwerkadresse statt `localhost` verwenden; die Firewall des Laptops darf Port 8081 nicht blockieren. |
 | `npm run dev` meldet, der Port sei belegt, oder ein alter Server läuft noch | `npm run dev:down`, siehe „Server beenden“. |
 | Online noch die alte Version (z. B. „Termini“ statt „OnTime“) | Seite mit `Strg + F5` neu laden; der Build auf GitHub braucht nach einem Push ein bis zwei Minuten. |
-| Karten zu durchsichtig, Text schlecht lesbar | Deckkraft in `public/ui/*.uikitml` erhöhen, siehe [Glas-Look](#bausteine). |
+| Karten zu durchsichtig, Text schlecht lesbar | Deckkraft in `public/ui/*.uikitml` erhöhen, siehe [Bausteine](#bausteine). |
+| Im Emulator werden Nicken/Kopfschütteln nicht erkannt | Das Emulator-Fenster muss sichtbar sein. Im Hintergrund (verdeckt oder minimiert) läuft es mit wenigen Bildern pro Sekunde, dann sind die Kopfbewegungen zu grob abgetastet. Und vorher zur Karte schauen. |
 | Build bricht mit „Invalid UIKitML“ ab | Die Meldung nennt Datei, Zeile und Eigenschaft. Häufig: siehe [Stolperfallen in UIKitML](#stolperfallen-in-uikitml). |
 
 ## Logs
@@ -366,7 +425,7 @@ Moderator-Seite zeigt eine Zusammenfassung:
 
 ```sh
 npm run typecheck   # TypeScript prüfen
-npm test            # Unit-Tests (Vitest): Ablauf, Gesten, Texte, Logs, Maussteuerung
+npm test            # Unit-Tests (Vitest): Ablauf, Gesten, Anordnung, Texte, Logs, Maussteuerung
 npm run build       # Produktions-Build wie online (mit Quest-Emulator, Steuerung nur im selben Browser)
 npm run preview     # den Build lokal ansehen
 ```
@@ -378,6 +437,7 @@ npm run preview     # den Build lokal ansehen
 | Ablauf (Zustandsautomat) | `src/flow/flow-machine.ts`, `src/flow/flow-controller.ts` |
 | Kopfgesten | `src/gestures/` |
 | Overlays (Glas-Panels) | `public/ui/*.uikitml`, `src/overlays/` |
+| Anordnung (Winkel, Größen, Abstand) | `src/overlays/view-layout.ts`, Mitgehen: `src/overlays/lazy-follow-system.ts` |
 | Glas-Texturen | `public/ui/img/`, Rohbilder `design/glass-src/`, Skript `tools/glass-textures.py` |
 | Fotos für diese README | `docs/img/` |
 | Laptop ↔ Brille, Logging | `src/net/`, `server/termini-relay-plugin.ts`, `moderator/` |

@@ -1,18 +1,23 @@
 <!-- After "no": the agent keeps listening. The mic halo pulses at runtime. -->
 <style>
-  .card { flex-direction: row; align-items: center; width: 400; gap: 20; padding-top: 26; padding-bottom: 26; padding-left: 28; padding-right: 28; border-radius: 32; border-width: 1.5; border-color: #ffffff52; border-bend: 0.5; background-color: #0c111bbd; }
-  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 32; }
-  .halo { width: 70; height: 70; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 35; border-width: 1.5; border-color: #ffffff59; border-bend: 0.6; background-color: #1e3a8a; }
-  .icon { width: 36; height: 36; color: #dbeafe; }
-  .text { flex-direction: column; gap: 6; width: 254; }
-  .title { color: #f9fafb; font-size: 28; font-weight: 700; }
-  .body { color: #d1d5db; font-size: 21; }
+  .window { flex-direction: column; align-items: center; gap: 14; }
+  .card { flex-direction: row; align-items: center; gap: 20; width: 400; padding-top: 28; padding-bottom: 28; padding-left: 30; padding-right: 30; border-radius: 40; border-width: 1.5; border-color: #ffffffd9; border-bend: 0.6; background-color: #eef0f3c7; }
+  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 40; }
+  .bar { width: 76; height: 9; border-radius: 4.5; background-color: #ffffffb8; }
+  .halo { width: 72; height: 72; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 36; border-width: 1.5; border-color: #ffffffcc; border-bend: 0.6; background-color: #007aff; }
+  .icon { width: 36; height: 36; color: #ffffff; }
+  .text { flex-direction: column; gap: 6; width: 248; }
+  .title { color: #1c1c1e; font-size: 28; font-weight: 700; }
+  .body { color: #3a3a3c; font-size: 21; }
 </style>
-<div class="card">
-  <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
-  <div id="listen-mic" class="halo"><Mic class="icon"></Mic></div>
-  <div class="text">
-    <span id="listen-title" class="title">-</span>
-    <span id="listen-body" class="body">-</span>
+<div class="window">
+  <div class="card">
+    <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
+    <div id="listen-mic" class="halo"><Mic class="icon"></Mic></div>
+    <div class="text">
+      <span id="listen-title" class="title">-</span>
+      <span id="listen-body" class="body">-</span>
+    </div>
   </div>
+  <div class="bar"></div>
 </div>

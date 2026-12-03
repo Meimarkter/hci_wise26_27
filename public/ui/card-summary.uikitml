@@ -1,43 +1,49 @@
 <!-- Phase 4 Endübersicht: entered in both calendars, photo of the place, map with route (baked into map-route.webp). -->
 <style>
-  .card { flex-direction: column; width: 400; gap: 12; padding-top: 26; padding-bottom: 26; padding-left: 28; padding-right: 28; border-radius: 32; border-width: 1.5; border-color: #ffffff52; border-bend: 0.5; background-color: #0c111bbd; }
-  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 32; }
+  .window { flex-direction: column; align-items: center; gap: 14; }
+  .card { flex-direction: column; gap: 12; width: 400; padding-top: 28; padding-bottom: 28; padding-left: 30; padding-right: 30; border-radius: 40; border-width: 1.5; border-color: #ffffffd9; border-bend: 0.6; background-color: #eef0f3c7; }
+  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 40; }
+  .bar { width: 76; height: 9; border-radius: 4.5; background-color: #ffffffb8; }
   .head { flex-direction: row; align-items: center; gap: 10; }
-  .ok-icon { width: 28; height: 28; color: #4ade80; }
-  .done { color: #86efac; font-size: 18; font-weight: 700; }
+  .ok-icon { width: 28; height: 28; color: #1f9d48; }
+  .done { color: #1e7a34; font-size: 18; font-weight: 700; }
   .place { flex-direction: row; align-items: center; gap: 14; }
-  .photo { width: 92; height: 92; flex-shrink: 0; border-radius: 18; border-width: 1; border-color: #ffffff40; }
-  .place-text { flex-direction: column; gap: 4; width: 238; }
-  .title { color: #f9fafb; font-size: 28; font-weight: 700; }
-  .when { color: #e5e7eb; font-size: 20; }
-  .map { width: 344; height: 141; border-radius: 18; border-width: 1; border-color: #ffffff33; }
+  .photo { width: 92; height: 92; flex-shrink: 0; border-radius: 20; border-width: 1.5; border-color: #ffffffd9; }
+  .place-text { flex-direction: column; gap: 4; width: 234; }
+  .title { color: #1c1c1e; font-size: 28; font-weight: 700; }
+  .when { color: #3a3a3c; font-size: 20; }
+  .map { width: 340; height: 139; border-radius: 20; border-width: 1.5; border-color: #ffffffd9; }
   .ends { flex-direction: row; justify-content: space-between; }
   .end { flex-direction: row; align-items: center; gap: 5; }
-  .end-text { color: #d1d5db; font-size: 16; }
-  .pin { width: 18; height: 18; color: #60a5fa; }
-  .flag { width: 18; height: 18; color: #fbbf24; }
-  .route { color: #dbeafe; font-size: 19; font-weight: 600; padding-top: 6; padding-bottom: 6; padding-left: 14; padding-right: 14; border-radius: 16; border-width: 1; border-color: #60a5fa80; background-color: #1e3a8ab2; }
+  .end-text { color: #3a3a3c; font-size: 16; }
+  .pin { width: 18; height: 18; color: #007aff; }
+  .flag { width: 18; height: 18; color: #e08600; }
+  .route { color: #0058c4; font-size: 19; font-weight: 600; padding-top: 6; padding-bottom: 6; padding-left: 14; padding-right: 14; border-radius: 16; border-width: 1; border-color: #007aff59; background-color: #007aff1a; }
   .route-row { flex-direction: row; }
   .btn-label { font-size: 22; font-weight: 600; }
+  .btn-icon { width: 24; height: 24; }
 </style>
-<div class="card">
-  <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
-  <div class="head"><Check class="ok-icon"></Check><span id="sum-done" class="done">-</span></div>
-  <div class="place">
-    <img object-fit="cover" class="photo" src="ui/img/place-thai-lotus.webp" />
-    <div class="place-text">
-      <span id="sum-title" class="title">-</span>
-      <span id="sum-when" class="when">-</span>
+<div class="window">
+  <div class="card">
+    <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
+    <div class="head"><Check class="ok-icon"></Check><span id="sum-done" class="done">-</span></div>
+    <div class="place">
+      <img object-fit="cover" class="photo" src="ui/img/place-thai-lotus.webp" />
+      <div class="place-text">
+        <span id="sum-title" class="title">-</span>
+        <span id="sum-when" class="when">-</span>
+      </div>
     </div>
+    <img object-fit="cover" id="map" class="map" src="ui/img/map-route.webp" />
+    <div class="ends">
+      <div class="end"><MapPin class="pin"></MapPin><span id="map-from" class="end-text">-</span></div>
+      <div class="end"><Flag class="flag"></Flag><span id="map-to" class="end-text">-</span></div>
+    </div>
+    <div class="route-row"><span id="sum-route" class="route">-</span></div>
+    <Button id="btn-ok" variant="primary">
+      <ButtonIcon><Check class="btn-icon"></Check></ButtonIcon>
+      <ButtonLabel id="btn-ok-label" class="btn-label">-</ButtonLabel>
+    </Button>
   </div>
-  <img object-fit="cover" id="map" class="map" src="ui/img/map-route.webp" />
-  <div class="ends">
-    <div class="end"><MapPin class="pin"></MapPin><span id="map-from" class="end-text">-</span></div>
-    <div class="end"><Flag class="flag"></Flag><span id="map-to" class="end-text">-</span></div>
-  </div>
-  <div class="route-row"><span id="sum-route" class="route">-</span></div>
-  <Button id="btn-ok" variant="primary">
-    <ButtonIcon><Check class="ok-icon"></Check></ButtonIcon>
-    <ButtonLabel id="btn-ok-label" class="btn-label">-</ButtonLabel>
-  </Button>
+  <div class="bar"></div>
 </div>
