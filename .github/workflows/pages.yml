@@ -29,6 +29,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        env:
+          # onnxruntime-node (via @iwsdk/reference, dev tooling only) tries to
+          # download CUDA binaries on Linux x64 and fails with 404. Not needed here.
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
