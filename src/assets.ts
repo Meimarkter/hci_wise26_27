@@ -9,7 +9,7 @@ const uikitml = (fileName: string, name: string) => ({
   name,
 });
 
-/** Termini overlays: manifest ID = file name without extension. */
+/** OnTime overlays: manifest ID = file name without extension. */
 export default defineAssets({
   'status-chip': uikitml('status-chip', 'Status Chip'),
   'card-detect': uikitml('card-detect', 'Card Detect'),

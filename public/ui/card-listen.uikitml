@@ -1,13 +1,15 @@
 <!-- After "no": the agent keeps listening. The mic halo pulses at runtime. -->
 <style>
-  .card { flex-direction: row; align-items: center; width: 400; gap: 20; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
-  .halo { width: 70; height: 70; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 35; background-color: #1e3a8a; }
-  .icon { width: 36; height: 36; color: #bfdbfe; }
-  .text { flex-direction: column; gap: 6; width: 258; }
+  .card { flex-direction: row; align-items: center; width: 400; gap: 20; padding-top: 26; padding-bottom: 26; padding-left: 28; padding-right: 28; border-radius: 32; border-width: 1.5; border-color: #ffffff52; border-bend: 0.5; background-color: #0c111bbd; }
+  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 32; }
+  .halo { width: 70; height: 70; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 35; border-width: 1.5; border-color: #ffffff59; border-bend: 0.6; background-color: #1e3a8a; }
+  .icon { width: 36; height: 36; color: #dbeafe; }
+  .text { flex-direction: column; gap: 6; width: 254; }
   .title { color: #f9fafb; font-size: 28; font-weight: 700; }
   .body { color: #d1d5db; font-size: 21; }
 </style>
 <div class="card">
+  <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
   <div id="listen-mic" class="halo"><Mic class="icon"></Mic></div>
   <div class="text">
     <span id="listen-title" class="title">-</span>

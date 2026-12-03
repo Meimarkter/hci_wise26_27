@@ -1,13 +1,144 @@
-# Termini – Café-MVP
+# OnTime – Café-MVP
+
+<p align="center">
+  <img src="docs/img/ontime-hero.jpg" width="440" alt="OnTime in der Brille: Status-Chip oben, darunter die Mitdenken-Karte aus Glas mit Ja/Nein">
+</p>
 
 XR-Prototyp für Usertests auf der **Meta Quest 3** (Passthrough-AR), gebaut mit
-dem [Immersive Web SDK](https://iwsdk.dev). Termini ist ein Agent auf einer
-Smart Glass, der aus „Lass uns mal …“ einen echten Termin macht. Umgesetzt ist
-das Café-Szenario aus dem Storyboard. Die Testperson spricht mit der Testleitung
-(„Tom“), die den Ablauf per Laptop steuert (Wizard of Oz).
+dem [Immersive Web SDK](https://iwsdk.dev). **OnTime** ist ein Agent auf einer
+Smart Glass, der aus „Lass uns mal …“ einen echten Termin macht. Er hört im
+Gespräch mit, denkt mit (passt der Termin in meinen Tag?), spricht sich mit dem
+Agenten des Gegenübers ab und erinnert rechtzeitig ans Losgehen.
+
+Umgesetzt ist das Café-Szenario aus dem Storyboard: Die Testperson („Mia“)
+spricht mit der Testleitung („Tom“), die den Ablauf per Laptop steuert
+(Wizard of Oz). Die Oberfläche ist im **Glas-Look** gestaltet, siehe
+[Glas-Look](#glas-look).
+
+> OnTime hieß früher **Termini**. Ein paar interne Namen heißen noch so (siehe
+> [Entwicklung](#entwicklung)).
 
 - Design: [docs/superpowers/specs/2026-10-30-termini-cafe-mvp-design.md](docs/superpowers/specs/2026-10-30-termini-cafe-mvp-design.md)
 - Umsetzungsplan: [docs/superpowers/plans/2026-10-30-termini-cafe-mvp.md](docs/superpowers/plans/2026-10-30-termini-cafe-mvp.md)
+
+**Inhalt:**
+[Ablauf in der Brille](#ablauf-in-der-brille) ·
+[Glas-Look](#glas-look) ·
+[Online-Version](#online-version-github-pages) ·
+[Testen und Steuern](#testen-und-steuern) ·
+[Logs](#logs) ·
+[Entwicklung](#entwicklung)
+
+## Ablauf in der Brille
+
+Die Karten erscheinen etwa 1,1 m vor der Person, leicht unter der Blickachse,
+damit Toms Gesicht frei bleibt. Sie folgen dem Kopf mit etwas Verzögerung. Oben
+im Blickfeld zeigt ein Status-Chip, dass OnTime zuhört und Tom zugestimmt hat.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/ontime-detect.jpg" alt="Erkennen-Karte"></td>
+    <td width="50%"><img src="docs/img/ontime-think.jpg" alt="Mitdenken-Karte"></td>
+  </tr>
+  <tr>
+    <td><b>1. Erkennen.</b> OnTime erkennt im Gespräch „Essen mit Tom, morgen 17:00“ und prüft den Kalender: frei.</td>
+    <td><b>2. Mitdenken.</b> Bernsteinfarbenes Glas heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Antwort per Nicken/Kopfschütteln oder Ja/Nein.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/ontime-listen.jpg" alt="Zuhören nach Nein"></td>
+    <td><img src="docs/img/ontime-negotiate.jpg" alt="Agents stimmen ab"></td>
+  </tr>
+  <tr>
+    <td><b>Nach „Nein“.</b> OnTime hört weiter zu, das Mikrofon pulsiert. Die Testleitung wählt den Gegenvorschlag, den Tom laut macht.</td>
+    <td><b>3. Absprechen.</b> Mias Agent (M) und Toms Agent (T) stimmen sich ab. In der Mitte wechseln die Kandidaten, bis ein Ort feststeht.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/ontime-confirm.jpg" alt="Ergebnis bestätigen"></td>
+    <td><img src="docs/img/ontime-summary.jpg" alt="Endübersicht mit Karte"></td>
+  </tr>
+  <tr>
+    <td><b>3. Bestätigen.</b> Was geteilt wird (Zeit, Essen, Budget) und was privat bleibt (Termininhalte, Orte). „Passt das so?“</td>
+    <td><b>4. Endübersicht.</b> In beiden Kalendern eingetragen, mit Foto vom Ort und Fußweg von der Uni zum Thai Lotus.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/ontime-reminder.jpg" alt="Erinnerung am Termintag"></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><b>5. Erinnerung.</b> Nach dem Zeitsprung („Sonntag, 11:30“) zeigt OnTime, wann man losgehen muss.</td>
+    <td></td>
+  </tr>
+</table>
+
+Die Fotos stammen aus dem Quest-Emulator am Laptop. Dort steht ein virtueller
+Raum hinter den Karten; auf der Quest scheint stattdessen die echte Umgebung
+durch das Glas.
+
+## Glas-Look
+
+Die Karten sehen aus wie getöntes Milchglas, das im Raum schwebt: durchscheinend,
+mit hellem, leicht gewölbtem Rand und einem weichen Lichtreflex. Die Farbe der
+Phase taucht nur als Akzent auf.
+
+**Grenze von WebXR:** Echter Weichzeichner hinter dem Glas (wie bei Apple) geht
+nicht. Die Quest blendet das Kamerabild erst nach der App ein, die App kommt an
+die Pixel hinter der Karte nicht heran. Deshalb ist die Fläche dunkel getönt und
+nur etwa zu einem Viertel durchsichtig: So bleibt der Text auch vor einem hellen
+Fenster lesbar.
+
+### Bausteine
+
+| Baustein | Umsetzung |
+|---|---|
+| Glasfläche | dunkel getönt, 74 % deckend: `background-color: #0c111bbd` |
+| Glasrand | 1,5 dick, weiß mit 32 % (`border-color: #ffffff52`), `border-bend: 0.5` wölbt die Kante |
+| Lichtreflex | `<img class="sheen">` füllt als erstes Kind die ganze Karte (`position-type: absolute`, `width/height: 100%`), Text und Buttons liegen darüber |
+| Ecken | Radius 32 bei Karten; Chip, Banner und Pillen ganz rund |
+| Buttons | Horizon-Kit: `variant="primary"` für Ja/OK (helle Pille), `variant="secondary"` für Nein (Glas) |
+| Akzentfarben | **Bernstein** = OnTime gibt einen Hinweis (Mitdenken-Karte: warm getöntes Glas, Bernstein-Rand). **Blau** = Agent, Absprache, Route. **Grün** = erledigt. |
+| Bilder | Glaskugeln für die Agents M und T, Foto vom Restaurant, dunkle Stadtkarte mit Route |
+
+Alle Panels liegen in [`public/ui/*.uikitml`](public/ui), die Texturen in
+[`public/ui/img/`](public/ui/img).
+
+**Deckkraft anpassen:** Die letzten zwei Stellen der Farbe sind die Deckkraft
+(`bd` = 74 %, `cc` = 80 %, `e6` = 90 %, `ff` = deckend). Mehr Deckkraft liest
+sich besser, weniger wirkt gläserner.
+
+### Texturen
+
+| Datei | Wofür |
+|---|---|
+| `glass-sheen-card.webp` | Lichtreflex auf allen Karten |
+| `glass-sheen-wide.webp` | Lichtreflex auf Status-Chip und Zeit-Banner |
+| `orb-m.webp`, `orb-t.webp` | Glaskugeln der Agents beim Absprechen |
+| `map-route.webp` | Karte in der Endübersicht, Route Uni → Thai Lotus eingezeichnet |
+| `place-thai-lotus.webp` | Foto vom Restaurant in der Endübersicht |
+
+Die Rohbilder sind mit einer Bild-KI erzeugt und liegen in
+[`design/glass-src/`](design/glass-src) (Prompts siehe dortige README). Daraus
+baut ein Skript die Texturen: Helligkeit wird zu Transparenz, die Kugeln werden
+freigestellt, die Route wird entlang echter Straßen der Karte gezeichnet.
+
+```sh
+pip install pillow numpy
+python tools/glass-textures.py
+```
+
+Oben im Skript lassen sich die Stärke des Lichtreflexes (`SHEEN_CARD`,
+`SHEEN_WIDE`) und der Verlauf der Route (`ROUTE`) ändern.
+
+### Stolperfallen in UIKitML
+
+- `background-opacity` und `border-opacity` lehnt die Prüfung beim Build ab.
+  Transparenz deshalb immer in die Farbe schreiben: `#rrggbbaa`.
+- `object-fit="cover"` geht nur als Attribut am `<img>`, nicht in einer Klasse.
+- `opacity` auf einem `<img>` dunkelt ab, statt den Reflex schwächer zu machen.
+  Die Stärke steckt deshalb in der Textur.
+- Verlustbehaftetes WebP setzt die Farbe unter durchsichtigen Pixeln auf
+  Schwarz, das gibt dunkle Säume. Das Skript speichert deshalb mit `exact`.
+- Bildpfade ohne `/` am Anfang schreiben (`src="ui/img/…"`), sonst findet die
+  Online-Version unter `/hci_wise26_27/` die Bilder nicht.
 
 ## Online-Version (GitHub Pages)
 
@@ -37,7 +168,8 @@ Unterschiede zum Labortest mit `npm run dev`:
 
 Den Stand eines Pull Requests prüft der Workflow (Typecheck, Tests, Build),
 online geht erst, was auf `main` landet. Lokal lässt sich die Online-Version mit
-`npm run build` und `npm run preview` nachstellen.
+`npm run build` und `npm run preview` nachstellen. Nach einem neuen Stand im
+Browser einmal mit `Strg + F5` (Mac: `Cmd + Shift + R`) neu laden.
 
 **Einmalig einrichten** (nur Repo-Admin): Settings → Pages → Build and deployment
 → Source: **GitHub Actions**. Workflow: [.github/workflows/pages.yml](.github/workflows/pages.yml).
@@ -120,7 +252,9 @@ Gilt nur am Laptop (Dev-Server und Online-Version), solange AR läuft. Auf der Q
 **Beispielraum statt Passthrough:** Im Emulator gibt es kein Kamerabild. Damit
 der Hintergrund in AR nicht leer ist, lädt der Emulator einen virtuellen Raum
 (`home_office`, eingestellt in `iwsdk.config.json` unter `dev.emulator.environment`).
-Der Raum ist nur nach „AR starten“ zu sehen und betrifft die Quest nicht.
+Der Raum ist nur nach „AR starten“ zu sehen und betrifft die Quest nicht. Er ist
+auch gut, um den Glas-Look zu prüfen: Das helle Fenster hinter den Karten ist
+der schwierigste Fall für die Lesbarkeit.
 
 - **Umschalten oder ausschalten:** In der Leiste oben im Emulator-Fenster auf
   den Knopf **„Select emulated environment“** klicken (der Name erscheint
@@ -182,12 +316,19 @@ Nach dem Test den Dev-Server wieder stoppen:
 
 5. **Letzter Ausweg,** falls Port 8081 danach noch belegt ist: den Prozess finden und beenden.
 
+   macOS / Linux (die `<PID>` steht in der zweiten Spalte):
+
    ```sh
    lsof -i :8081
    kill <PID>
    ```
 
-   Die `<PID>` steht in der zweiten Spalte der Ausgabe von `lsof`.
+   Windows (PowerShell; die `<PID>` steht in der letzten Spalte):
+
+   ```powershell
+   netstat -ano | findstr :8081
+   taskkill /PID <PID> /F
+   ```
 
 Nach dem Beenden verlieren Moderator-Seite und Brille ihre Verbindung. Das ist
 erwartet. Beim nächsten Test einfach wieder mit Schritt 1 (`npm run dev`) beginnen.
@@ -202,6 +343,9 @@ erwartet. Beim nächsten Test einfach wieder mit Schritt 1 (`npm run dev`) begin
 | Knöpfe grau | Passt nicht zur aktuellen Phase. Sonst siehe oben: AR in genau einer App-Seite starten. |
 | Quest zeigt keine Seite | Netzwerkadresse statt `localhost` verwenden; die Firewall des Laptops darf Port 8081 nicht blockieren. |
 | `npm run dev` meldet, der Port sei belegt, oder ein alter Server läuft noch | `npm run dev:down`, siehe „Server beenden“. |
+| Online noch die alte Version (z. B. „Termini“ statt „OnTime“) | Seite mit `Strg + F5` neu laden; der Build auf GitHub braucht nach einem Push ein bis zwei Minuten. |
+| Karten zu durchsichtig, Text schlecht lesbar | Deckkraft in `public/ui/*.uikitml` erhöhen, siehe [Glas-Look](#bausteine). |
+| Build bricht mit „Invalid UIKitML“ ab | Die Meldung nennt Datei, Zeile und Eigenschaft. Häufig: siehe [Stolperfallen in UIKitML](#stolperfallen-in-uikitml). |
 
 ## Logs
 
@@ -215,13 +359,14 @@ Moderator-Seite zeigt eine Zusammenfassung:
 - ignorierte Gesten
 - Notfall-Eingriffe
 
-`logs/` ist nicht im Git.
+`logs/` ist nicht im Git. In der Online-Version gibt es keinen Ordner, dort lädt
+„CSV erzeugen“ die Dateien herunter.
 
 ## Entwicklung
 
 ```sh
 npm run typecheck   # TypeScript prüfen
-npm test            # Unit-Tests (Vitest): Ablauf, Gesten, Texte, Logs
+npm test            # Unit-Tests (Vitest): Ablauf, Gesten, Texte, Logs, Maussteuerung
 npm run build       # Produktions-Build wie online (mit Quest-Emulator, Steuerung nur im selben Browser)
 npm run preview     # den Build lokal ansehen
 ```
@@ -229,13 +374,21 @@ npm run preview     # den Build lokal ansehen
 | Bereich | Dateien |
 |---|---|
 | Szenario-Daten (zweisprachig) | `src/scenario/cafe.ts` |
-| Texte DE/EN | `src/i18n/strings.ts` |
+| Texte DE/EN (auch App-Name im Chip) | `src/i18n/strings.ts` |
 | Ablauf (Zustandsautomat) | `src/flow/flow-machine.ts`, `src/flow/flow-controller.ts` |
 | Kopfgesten | `src/gestures/` |
-| Overlays | `public/ui/*.uikitml`, `src/overlays/` |
+| Overlays (Glas-Panels) | `public/ui/*.uikitml`, `src/overlays/` |
+| Glas-Texturen | `public/ui/img/`, Rohbilder `design/glass-src/`, Skript `tools/glass-textures.py` |
+| Fotos für diese README | `docs/img/` |
 | Laptop ↔ Brille, Logging | `src/net/`, `server/termini-relay-plugin.ts`, `moderator/` |
 | Online-Version (ohne Dev-Server) | `src/net/channel.ts`, `moderator/static-relay.ts`, `.github/workflows/pages.yml` |
 | Maussteuerung im Emulator | `src/dev/emulator-mouse.ts` |
+
+**Alter Name im Code:** Sichtbar heißt alles OnTime. Intern heißen noch der
+Relay (`server/termini-relay-plugin.ts`), die Nachrichten zwischen Laptop und
+Brille (`termini:command`, `termini:state` …), der `BroadcastChannel` und die
+Design-Dokumente „termini“. Das ist Absicht, damit Dev-Server, Moderator-Seite
+und Brille sicher zusammenpassen; umbenennen ginge, nur alles auf einmal.
 
 Vorgemerkt für später: Plakat-Szenario (`source: 'plakat'` als weitere
 Szenario-Datei), weitere Kanäle (E-Mail, WhatsApp), Gruppen ab drei Personen.

@@ -78,26 +78,20 @@ const BUTTONS: Array<[PanelId, string, ButtonId]> = [
   ['start', 'btn-start', 'start'],
 ];
 
+/**
+ * Runtime colours, matching the glass panels in public/ui. The summary map is an
+ * image with the route from Uni to Thai Lotus baked in (public/ui/img/map-route.webp).
+ */
 const COLORS = {
-  cell: '#2a2d35',
-  busy: '#b45309',
-  proposed: '#3b82f6',
-  mapBlock: '#23262e',
-  mapPark: '#14532d',
-  mapRoute: '#2563eb',
-  mapStart: '#60a5fa',
-  mapEnd: '#f59e0b',
+  cell: '#3a3530',
+  busy: '#d97706',
+  proposed: '#60a5fa',
   haloA: '#1e3a8a',
   haloB: '#2563eb',
-  chipActive: '#3b82f6',
-  chipIdle: '#4b5563',
+  // #rrggbbaa: the chip rim stays slightly see-through like the other glass edges.
+  chipActive: '#3b82f6b3',
+  chipIdle: '#6b7280b3',
 };
-
-/** Stylised route from Uni (bottom left) to Thai Lotus (top right) on the 7x5 map. */
-const MAP_ROUTE: Array<[number, number]> = [
-  [4, 0], [4, 1], [4, 2], [3, 2], [2, 2], [2, 3], [2, 4], [2, 5], [1, 5], [0, 5], [0, 6],
-];
-const MAP_PARK: Array<[number, number]> = [[3, 4], [3, 5], [4, 4], [4, 5]];
 
 const FEEDBACK_MS = 500;
 const BANNER_MS = 2500;
@@ -371,7 +365,6 @@ export class OverlayManager {
       time: formatTime(lang, leave),
     });
     this.text('card-summary', 'btn-ok-label', 'btnOk');
-    this.renderMap();
 
     const skip = timeSkipTime(confirmed);
     this.text('card-reminder', 'rem-when', 'remWhen', { time: formatTime(lang, confirmed) });
@@ -394,20 +387,6 @@ export class OverlayManager {
       this.el('card-think', `load-h${h}`)?.setProperties({
         backgroundColor: proposed ? COLORS.proposed : busy ? COLORS.busy : COLORS.cell,
       });
-    }
-  }
-
-  private renderMap(): void {
-    for (let r = 0; r < 5; r++) {
-      for (let c = 0; c < 7; c++) {
-        let color = COLORS.mapBlock;
-        if (MAP_PARK.some(([pr, pc]) => pr === r && pc === c)) color = COLORS.mapPark;
-        const routeIndex = MAP_ROUTE.findIndex(([rr, rc]) => rr === r && rc === c);
-        if (routeIndex === 0) color = COLORS.mapStart;
-        else if (routeIndex === MAP_ROUTE.length - 1) color = COLORS.mapEnd;
-        else if (routeIndex > 0) color = COLORS.mapRoute;
-        this.el('card-summary', `map-r${r}c${c}`)?.setProperties({ backgroundColor: color });
-      }
     }
   }
 }

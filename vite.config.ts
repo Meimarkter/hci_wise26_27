@@ -16,7 +16,7 @@ import { terminiRelay } from './server/termini-relay-plugin';
  * Must come after iwsdkDev() so its injected <script> tag is already present.
  */
 const emulatorOnlyInApp = (): Plugin => ({
-  name: 'termini-emulator-only-in-app',
+  name: 'ontime-emulator-only-in-app',
   apply: 'build',
   transformIndexHtml: {
     order: 'pre',

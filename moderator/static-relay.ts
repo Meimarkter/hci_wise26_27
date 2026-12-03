@@ -83,7 +83,7 @@ export function staticRelayHot(
       if (event === EV_COMMAND) {
         const { target, count } = route();
         if (target == null) {
-          console.warn(`[termini] command dropped: ${count} app pages live, none uniquely in AR`);
+          console.warn(`[ontime] command dropped: ${count} app pages live, none uniquely in AR`);
           return;
         }
         port.post({ event, data, from: id, to: target });

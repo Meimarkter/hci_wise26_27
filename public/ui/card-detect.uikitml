@@ -1,15 +1,17 @@
-<!-- Phase 1 Erkennen: agent overlay (blue). -->
+<!-- Phase 1 Erkennen: agent overlay (blue). Glass card: tinted see-through surface, light rim, sheen texture. -->
 <style>
-  .card { flex-direction: column; width: 400; gap: 10; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 24; border-width: 2.5; border-color: #3b82f6; background-color: #16181d; }
-  .eyebrow { color: #60a5fa; font-size: 18; font-weight: 700; }
+  .card { flex-direction: column; width: 400; gap: 10; padding-top: 26; padding-bottom: 26; padding-left: 28; padding-right: 28; border-radius: 32; border-width: 1.5; border-color: #ffffff52; border-bend: 0.5; background-color: #0c111bbd; }
+  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 32; }
+  .eyebrow { color: #93c5fd; font-size: 18; font-weight: 700; }
   .row { flex-direction: row; align-items: center; justify-content: space-between; }
   .title { color: #f9fafb; font-size: 32; font-weight: 700; }
-  .icon { width: 34; height: 34; color: #22c55e; }
+  .icon { width: 34; height: 34; color: #4ade80; }
   .time { color: #e5e7eb; font-size: 24; }
   .status { flex-direction: row; }
-  .pill { color: #052e16; font-size: 18; font-weight: 700; padding-top: 4; padding-bottom: 4; padding-left: 12; padding-right: 12; border-radius: 16; background-color: #4ade80; }
+  .pill { color: #052e16; font-size: 18; font-weight: 700; padding-top: 5; padding-bottom: 5; padding-left: 14; padding-right: 14; border-radius: 16; background-color: #4ade80eb; }
 </style>
 <div class="card">
+  <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
   <span id="detect-eyebrow" class="eyebrow">-</span>
   <div class="row">
     <span id="detect-title" class="title">-</span>

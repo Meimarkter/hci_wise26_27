@@ -25,10 +25,10 @@ function moderatorConnection(): HotLike {
   if (import.meta.hot != null) return import.meta.hot;
   const port = openPort();
   if (port == null) {
-    console.warn('[termini] no dev server and no BroadcastChannel: moderator control and logging are off');
+    console.warn('[ontime] no dev server and no BroadcastChannel: moderator control and logging are off');
     return offlineHot;
   }
-  console.info('[termini] static mode: open moderator.html in this browser to control the app');
+  console.info('[ontime] static mode: open moderator.html in this browser to control the app');
   return headsetHot(port);
 }
 

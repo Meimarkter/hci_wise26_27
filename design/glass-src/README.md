@@ -1,0 +1,53 @@
+# Rohbilder für den Glas-Look
+
+Mit einer Bild-KI erzeugt. Daraus baut `python tools/glass-textures.py` die
+Texturen in `public/ui/img/` (siehe Haupt-README, Abschnitt „Glas-Look“).
+Neue Varianten einfach unter demselben Namen ablegen und das Skript laufen lassen.
+
+Für alle Bilder gilt: kein Text im Bild, keine Logos. Hintergrund reinschwarz
+(oder transparent, falls die KI das kann).
+
+| Datei | Format |
+|---|---|
+| `sheen-card.webp` | Hochformat 4:5 |
+| `sheen-wide.webp` | Panorama 4:1 |
+| `map.webp` | 12:5 |
+| `place-thai-lotus.webp` | quadratisch |
+| `orb-m.webp`, `orb-t.webp` | quadratisch |
+
+Achtung: Das Skript schneidet mit festen Pixelwerten zu (Glasplatte, Kugelmitte
+und -radius, Route auf den Straßen). Bei einem neuen Bild diese Werte in
+`tools/glass-textures.py` anpassen; die Route prüft das Skript selbst und bricht
+ab, wenn sie neben den Straßen verläuft.
+
+## Prompts
+
+**sheen-card.webp**
+
+```text
+Abstract light reflection on a sheet of frosted glass, seen straight on, filling the whole frame. A soft diagonal specular highlight sweeps from the top-left corner and fades to nothing toward the bottom-right. Very fine frosted grain texture. Pure black background everywhere else. Only neutral white with a very faint cool blue tint. No objects, no text, no logo, no border, no vignette. Minimal, premium spatial-computing UI material. Portrait 4:5.
+```
+
+**sheen-wide.webp**
+
+```text
+Abstract soft light reflection on a wide strip of frosted glass, seen straight on. A gentle horizontal highlight band across the upper third, brightest slightly left of center, fading smoothly toward the edges and the bottom. Very fine frosted grain. Pure black background elsewhere. Neutral white with a faint cool blue tint. No objects, no text, no logo, no border. Wide panorama 4:1.
+```
+
+**map.webp**
+
+```text
+Top-down minimal city map in dark mode, flat vector style like a modern navigation app at night. Dark charcoal city blocks, slightly lighter muted grey streets, a few wider main roads, one small green park slightly right of center near the bottom, a thin deep-blue canal crossing near the top-left corner. Calm, low contrast, even lighting, no 3D perspective. No labels, no text, no street names, no icons, no pins, no route line, no compass, no logo. Wide 12:5 format.
+```
+
+**place-thai-lotus.webp**
+
+```text
+Photo of the entrance of a small, cozy Thai restaurant on a city street in the early evening, warm light glowing from the windows, a few potted plants and a small bench outside, slightly shallow depth of field. Realistic, inviting, natural colors. No readable signs, no text, no logos, no people facing the camera. Square 1:1.
+```
+
+**orb-m.webp** (für `orb-t.webp` „electric blue to violet“ durch „warm amber to coral“ ersetzen)
+
+```text
+A single glossy glass sphere floating on a pure black background, centered, filling about 80% of the frame. Inside, a soft glowing gradient from electric blue to violet, with a bright specular highlight at the top left and a subtle rim light. Minimal, premium 3D render. No text, no letters, no face, no logo, no ground shadow. Square 1:1.
+```

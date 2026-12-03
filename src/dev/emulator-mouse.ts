@@ -134,7 +134,7 @@ export function installEmulatorMouse(win: Window = window): boolean {
     if (canvas == null || layer == null || controller?.connected !== true) {
       if (!warned && device.devui != null) {
         warned = true;
-        console.warn('[termini] emulator mouse controls unavailable: unexpected IWER DevUI structure');
+        console.warn('[ontime] emulator mouse controls unavailable: unexpected IWER DevUI structure');
       }
       return null;
     }
@@ -195,7 +195,7 @@ export function installEmulatorMouse(win: Window = window): boolean {
   );
 
   console.info(
-    '[termini] emulator: Shift + mouse turns the head, click presses buttons (right controller follows the cursor), Alt + click/drag moves the DevUI gizmos',
+    '[ontime] emulator: Shift + mouse turns the head, click presses buttons (right controller follows the cursor), Alt + click/drag moves the DevUI gizmos',
   );
   return true;
 }

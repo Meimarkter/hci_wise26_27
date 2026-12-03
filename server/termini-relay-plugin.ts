@@ -47,7 +47,7 @@ export function terminiRelay(opts: { logDir?: string } = {}): Plugin {
       const safe = (session: string): string => session.replace(/[^A-Za-z0-9_-]/gu, '_') || 'anon';
       const enqueue = (job: () => Promise<void>): void => {
         writeQueue = writeQueue.then(job).catch((err: unknown) => {
-          server.config.logger.error(`[termini] log write failed: ${String(err)}`);
+          server.config.logger.error(`[ontime] log write failed: ${String(err)}`);
         });
       };
 
@@ -65,7 +65,7 @@ export function terminiRelay(opts: { logDir?: string } = {}): Plugin {
         const { target, count } = route();
         const client = [...headsets.keys()].find((c) => keyOf(c) === target);
         if (client == null) {
-          server.config.logger.warn(`[termini] command dropped: ${count} headset pages live, none uniquely in AR`);
+          server.config.logger.warn(`[ontime] command dropped: ${count} headset pages live, none uniquely in AR`);
           return;
         }
         client.send(EV_COMMAND, data);

@@ -6,9 +6,9 @@
 export type Lang = 'de' | 'en';
 
 const de = {
-  chipActive: 'Termini hört mit | Tom stimmt zu',
-  chipIdle: 'Termini pausiert',
-  startTitle: 'Termini',
+  chipActive: 'OnTime hört mit | Tom stimmt zu',
+  chipIdle: 'OnTime pausiert',
+  startTitle: 'OnTime',
   startBody: 'Brille aufsetzen und AR starten.',
   startButton: 'AR starten',
   detectEyebrow: 'Erkannt im Gespräch',
@@ -51,9 +51,9 @@ export type StringKey = keyof typeof de;
 export type Strings = Record<StringKey, string>;
 
 const en: Strings = {
-  chipActive: 'Termini is listening | Tom agreed',
-  chipIdle: 'Termini paused',
-  startTitle: 'Termini',
+  chipActive: 'OnTime is listening | Tom agreed',
+  chipIdle: 'OnTime paused',
+  startTitle: 'OnTime',
   startBody: 'Put on the headset and start AR.',
   startButton: 'Start AR',
   detectEyebrow: 'Detected in conversation',

@@ -44,7 +44,7 @@ pids/
 .vscode/mcp.json
 .codex/config.toml
 
-# Termini session logs and review artifacts
+# OnTime session logs and review artifacts
 logs/
 artifacts/
 .superpowers/
