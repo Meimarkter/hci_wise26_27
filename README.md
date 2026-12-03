@@ -21,8 +21,8 @@ So probierst du den Ablauf aus:
 
 1. Moderator-Seite öffnen und im gelben Hinweis auf **„App in neuem Tab öffnen“** klicken.
 2. Im App-Tab **„AR starten“** klicken. Am Laptop läuft dort der Quest-Emulator
-   (IWER, die Browser-Nachbildung einer Quest) mit virtuellem Raum; Ja/Nein klickst
-   du mit dem simulierten Controller auf den Karten.
+   (IWER, die Browser-Nachbildung einer Quest) mit virtuellem Raum. Bedienung mit
+   der Maus siehe [Emulator mit der Maus bedienen](#emulator-mit-der-maus-bedienen).
 3. Zurück im Moderator-Tab steuern wie unten in Abschnitt 4 beschrieben.
 
 Unterschiede zum Labortest mit `npm run dev`:
@@ -104,7 +104,18 @@ Gut zum Ausprobieren oder Vorbereiten:
 
 1. Im Emulator-Fenster auf **„AR starten“** bzw. „Enter XR“ klicken.
 2. Auf der Moderator-Seite die Testpersonen-ID eintragen, DE/EN wählen und **Session starten** klicken.
-3. Den Ablauf steuern (siehe Abschnitt 4). Ja/Nein klickst du im Emulator mit dem simulierten Controller auf den Karten. Kopfgesten lassen sich im Emulator kaum nachstellen.
+3. Den Ablauf steuern (siehe Abschnitt 4). Ja/Nein klickst du direkt mit der Maus (siehe unten).
+
+#### Emulator mit der Maus bedienen
+
+Gilt nur am Laptop (Dev-Server und Online-Version), solange AR läuft. Auf der Quest ändert sich nichts.
+
+| Aktion | So geht's |
+| --- | --- |
+| Ja/Nein drücken | Mit der Maus auf den Button klicken. Der rechte Controller zeigt immer genau auf den Mauszeiger. |
+| Kopf drehen | **Shift** gedrückt halten und die Maus bewegen (ohne Klick). |
+| Nicken / Kopfschütteln | Mit Shift + Maus zuerst nach unten auf die Karte schauen (sie liegt 15° unter der Blickachse, gezählt wird nur bis 12°). Dann mit Shift zügig ein kurzes Stück (etwa 80 Pixel) runter und wieder hoch (Nicken) oder rechts-links-rechts (Schütteln). |
+| Controller-Gizmos der DevUI verschieben | **Alt** + Klicken/Ziehen, wie bisher ohne Alt. |
 
 **Beispielraum statt Passthrough:** Im Emulator gibt es kein Kamerabild. Damit
 der Hintergrund in AR nicht leer ist, lädt der Emulator einen virtuellen Raum
@@ -224,6 +235,7 @@ npm run preview     # den Build lokal ansehen
 | Overlays | `public/ui/*.uikitml`, `src/overlays/` |
 | Laptop ↔ Brille, Logging | `src/net/`, `server/termini-relay-plugin.ts`, `moderator/` |
 | Online-Version (ohne Dev-Server) | `src/net/channel.ts`, `moderator/static-relay.ts`, `.github/workflows/pages.yml` |
+| Maussteuerung im Emulator | `src/dev/emulator-mouse.ts` |
 
 Vorgemerkt für später: Plakat-Szenario (`source: 'plakat'` als weitere
 Szenario-Datei), weitere Kanäle (E-Mail, WhatsApp), Gruppen ab drei Personen.

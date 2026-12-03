@@ -1,5 +1,6 @@
 import { World } from '@iwsdk/core';
 import projectOptions from 'virtual:iwsdk-project';
+import { installEmulatorMouse } from './dev/emulator-mouse.js';
 import { FlowController } from './flow/flow-controller.js';
 import { HeadGestureSystem } from './gestures/head-gesture-system.js';
 import { Bridge, type HotLike } from './net/bridge.js';
@@ -36,6 +37,7 @@ World.create(sceneContainer, projectOptions).then(async (world) => {
   world.registerSystem(LazyFollowSystem);
   world.registerSystem(HeadGestureSystem);
 
+  installEmulatorMouse(); // laptop only: no-op without the XR emulator
   const bridge = new Bridge(moderatorConnection());
   const overlay = await OverlayManager.create(world, cafeScenario);
   new FlowController(world, overlay, bridge, cafeScenario).start();
