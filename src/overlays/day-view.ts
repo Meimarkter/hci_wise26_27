@@ -4,7 +4,7 @@
  * appointments in amber, the proposal in blue, hour lines every two hours.
  * Pure layout numbers, shared by the overlay manager and the tests.
  */
-import type { CalendarEntry, Slot } from '../scenario/types.js';
+import type { CalendarEntry, FamilyMember, Slot } from '../scenario/types.js';
 
 export const DAY_START_H = 8;
 export const DAY_END_H = 22;
@@ -42,3 +42,33 @@ export function entriesOn(calendar: CalendarEntry[], dayOffset: number): Calenda
     .sort((a, b) => a.from - b.from)
     .slice(0, MAX_DAY_ENTRIES);
 }
+
+/** Start and end of a proposal in decimal hours. */
+function proposalHours(slot: Slot): [number, number] {
+  const start = slot.hour + slot.minute / 60;
+  return [start, start + PROPOSAL_DURATION_H];
+}
+
+/** True if the appointment overlaps the proposed meeting on the proposal's day. */
+export function overlapsProposal(entry: CalendarEntry, slot: Slot): boolean {
+  const [start, end] = proposalHours(slot);
+  return entry.dayOffset === slot.dayOffset && entry.from < end && start < entry.to;
+}
+
+export interface FamilyConflict {
+  name: string;
+  entry: CalendarEntry;
+}
+
+/** Family appointments the proposed meeting would clash with, in member order. */
+export function familyConflicts(family: FamilyMember[], slot: Slot): FamilyConflict[] {
+  return family.flatMap((m) =>
+    m.calendar.filter((e) => overlapsProposal(e, slot)).map((entry) => ({ name: m.name, entry })),
+  );
+}
+
+/** Days in the week overview: today (offset 0) and the next four, Wednesday to Sunday. */
+export const WEEK_DAYS = 5;
+/** Width of one day column in calendar-week.uikitml (UIKit pixels) and the gap between columns. */
+export const WEEK_COL_PX = 72;
+export const WEEK_COL_GAP_PX = 4;

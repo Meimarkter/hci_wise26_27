@@ -1,4 +1,5 @@
-<!-- Phase 2 Mitdenken: proposal (amber), vertical day view of the proposed day and yes/no. Same frosted window, warm rim and tint. -->
+<!-- Phase 2 Mitdenken: proposal (amber), vertical day view of the proposed day and yes/no. Same frosted window, warm rim and tint.
+     The round plus right of the blue proposal opens the family tile (partner and child) beside the card. -->
 <style>
   .window { flex-direction: column; align-items: center; gap: 14; }
   .card { flex-direction: column; gap: 12; width: 400; padding-top: 28; padding-bottom: 28; padding-left: 30; padding-right: 30; border-radius: 40; border-width: 1.5; border-color: #ffd08ae6; border-bend: 0.6; background-color: #f6efe3cc; }
@@ -14,7 +15,9 @@
   .line { flex-grow: 1; height: 1.5; background-color: #1c1c1e38; }
   .ev { position-type: absolute; position-left: 46; position-right: 0; position-top: 0; height: 18; display: none; flex-direction: row; align-items: center; padding-left: 10; padding-right: 8; border-radius: 8; overflow: hidden; }
   .busy { background-color: #ff9f0a40; }
-  .prop { background-color: #007aff; }
+  .prop { position-type: absolute; position-left: 46; position-right: 42; position-top: 0; height: 18; display: none; flex-direction: row; align-items: center; padding-left: 10; padding-right: 8; border-radius: 8; overflow: hidden; background-color: #007aff; }
+  .fam { position-type: absolute; position-right: 0; position-top: 0; width: 34; height: 34; align-items: center; justify-content: center; border-radius: 17; border-width: 1.5; border-color: #007aff; background-color: #ffffffd9; cursor: pointer; }
+  .fam-icon { width: 20; height: 20; color: #007aff; }
   .busy-text { color: #7a4a00; font-size: 16; font-weight: 600; }
   .prop-text { color: #ffffff; font-size: 16; font-weight: 600; }
   .buttons { flex-direction: row; gap: 14; margin-top: 6; }
@@ -41,7 +44,11 @@
       <div id="day-ev-0" class="ev busy"><span id="day-ev-0-text" class="busy-text">-</span></div>
       <div id="day-ev-1" class="ev busy"><span id="day-ev-1-text" class="busy-text">-</span></div>
       <div id="day-ev-2" class="ev busy"><span id="day-ev-2-text" class="busy-text">-</span></div>
-      <div id="day-prop" class="ev prop"><span id="day-prop-text" class="prop-text">-</span></div>
+      <div id="day-prop" class="prop"><span id="day-prop-text" class="prop-text">-</span></div>
+      <div id="fam-toggle" class="fam">
+        <Plus id="fam-plus" class="fam-icon"></Plus>
+        <Minus id="fam-minus" class="fam-icon"></Minus>
+      </div>
     </div>
     <div class="buttons">
       <Button id="btn-yes" class="btn" variant="primary">

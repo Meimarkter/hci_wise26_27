@@ -1,7 +1,7 @@
 # OnTime – Café-MVP
 
 <p align="center">
-  <img src="docs/img/ontime-hero.jpg" width="720" alt="OnTime in der Brille: Die Mitte bleibt frei für das Gegenüber, rechts daneben die Mitdenken-Karte aus hellem Milchglas, darüber der Status-Chip">
+  <img src="docs/img/ontime-hero.jpg" width="720" alt="OnTime in der Brille: Die Mitte bleibt frei für das Gegenüber, rechts daneben die Mitdenken-Karte aus hellem Milchglas, darüber der Status-Chip, links oben der Kalender-Knopf">
 </p>
 
 XR-Prototyp für Usertests auf der **Meta Quest 3** (Passthrough-AR), gebaut mit
@@ -47,7 +47,7 @@ Antworten dreht sie den Kopf zur Karte (die Fotos unten zeigen diesen Blick).
   </tr>
   <tr>
     <td><b>1. Erkennen.</b> OnTime erkennt im Gespräch „Essen mit Tom, morgen 17:00“ und prüft den Kalender: frei.</td>
-    <td><b>2. Mitdenken.</b> Warm getöntes Glas mit Bernstein-Rand heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Darunter steht der vorgeschlagene Tag senkrecht von 8 bis 22 Uhr: eigene Termine bernsteinfarben, der Vorschlag blau. Antwort per Nicken/Kopfschütteln oder Ja/Nein.</td>
+    <td><b>2. Mitdenken.</b> Warm getöntes Glas mit Bernstein-Rand heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Darunter steht der vorgeschlagene Tag senkrecht von 8 bis 22 Uhr: eigene Termine bernsteinfarben, der Vorschlag blau. Antwort per Nicken/Kopfschütteln oder Ja/Nein. Das Plus rechts neben dem Vorschlag öffnet die Familienkachel (siehe unten).</td>
   </tr>
   <tr>
     <td><img src="docs/img/ontime-listen.jpg" alt="Zuhören nach Nein"></td>
@@ -62,7 +62,7 @@ Antworten dreht sie den Kopf zur Karte (die Fotos unten zeigen diesen Blick).
     <td><img src="docs/img/ontime-summary.jpg" alt="Endübersicht mit Karte"></td>
   </tr>
   <tr>
-    <td><b>3. Bestätigen.</b> Was geteilt wird (Zeit, Essen, Budget) und was privat bleibt (Termininhalte, Orte). „Passt das so?“</td>
+    <td><b>3. Bestätigen.</b> Was geteilt wird (Zeit, Essen, Budget) und was privat bleibt (Termininhalte, Orte). Antwort per Nicken oder Ja/Nein.</td>
     <td><b>4. Endübersicht.</b> In beiden Kalendern eingetragen, mit Foto vom Ort und Fußweg von der Uni zum Thai Lotus.</td>
   </tr>
   <tr>
@@ -75,6 +75,31 @@ Antworten dreht sie den Kopf zur Karte (die Fotos unten zeigen diesen Blick).
   </tr>
 </table>
 
+### Auf Abruf: Familie und Woche
+
+Zwei Ansichten erscheinen nur, wenn die Testperson sie öffnet. Beide bedient sie
+per Klick mit dem Strahl (Quest) oder der Maus (Emulator), Nicken und
+Kopfschütteln bleiben für die Fragen auf der Karte.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/ontime-family.jpg" alt="Mitdenken-Karte mit geöffneter Familienkachel: Samstag von Jonas und Lia, beide frei"></td>
+    <td width="50%"><img src="docs/img/ontime-family-clash.jpg" alt="Familienkachel beim Vorschlag Donnerstag 17:00 mit Überschneidung"></td>
+  </tr>
+  <tr>
+    <td><b>Plus neben dem Vorschlag.</b> Das runde Plus rechts neben dem blauen Vorschlag öffnet die Familienkachel direkt daneben: derselbe Tag für Partner Jonas und Tochter Lia, der Vorschlag als blaues Band quer darüber. Unten steht grün, dass beide frei sind. Das Plus wird zum Minus und schließt die Kachel wieder. Wechselt die Karte, geht sie von selbst zu.</td>
+    <td><b>Überschneidung.</b> Beim Gegenvorschlag Donnerstag 17:00 arbeitet Jonas noch und Lia hat Schwimmen. Die Zeile wird orange: „Überschneidung bei Jonas und Lia“.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/img/ontime-week.jpg" alt="Wochenübersicht links neben Tom, Samstag mit umrandetem Vorschlag"></td>
+    <td><img src="docs/img/ontime-week-overview.jpg" alt="Gesamtbild: links die Wochenübersicht, in der Mitte Tom, rechts die Mitdenken-Karte"></td>
+  </tr>
+  <tr>
+    <td><b>Kalender-Knopf.</b> Oben links, gegenüber vom Status-Chip, sitzt der Knopf „Kalender“. Er öffnet direkt darunter „Deine Woche“: heute und die nächsten vier Tage, eigene Termine bernsteinfarben, OnTimes Termin blau. Umrandet heißt vorgeschlagen, gefüllt heißt eingetragen. Schließen mit dem X oder dem Knopf.</td>
+    <td><b>Links neben Tom.</b> Die Woche ist das Spiegelbild der Karten. Sie liegt links neben der freien Mitte und verdeckt weder Tom noch die offene Frage. Nicken beim Lesen der Woche beantwortet nichts, weil Gesten nur beim Blick auf die Karte zählen.</td>
+  </tr>
+</table>
+
 Die Fotos stammen aus dem Quest-Emulator am Laptop. Dort sitzt man in einem
 virtuellen Raum an einem kleinen Tisch, Tom sitzt als Figur gegenüber (siehe
 [Gesprächsraum im Emulator](#gesprächsraum-im-emulator)). Auf der Quest scheint
@@ -83,7 +108,7 @@ stattdessen die echte Umgebung durch das Glas.
 ## Anordnung im Sichtfeld
 
 <p align="center">
-  <img src="docs/img/ontime-layout.svg" width="760" alt="Skizze des Sichtfelds: Mitte ±14° frei für Tom, Karte 28° breit rechts daneben, Status-Chip und Zeit-Banner oben">
+  <img src="docs/img/ontime-layout.svg" width="760" alt="Skizze des Sichtfelds: Mitte ±14° frei für Tom, Karte 28° breit rechts daneben, Status-Chip und Zeit-Banner oben, links die Woche und rechts außen die Familienkachel auf Abruf">
 </p>
 
 Die Mitte des Sichtfelds gehört dem Gegenüber, OnTime legt alles daneben und
@@ -100,6 +125,8 @@ an einer Stelle, [`src/overlays/view-layout.ts`](src/overlays/view-layout.ts).
 | Höhe der Karten | Mitte 8° unter dem Horizont | Im Sitzen ruht der Blick leicht unterhalb. Den Kopf senken ist bequemer als heben (bequem: 12° runter, 20° hoch). |
 | Status-Chip, Zeit-Banner | 18° über dem Horizont | Chip über den Karten, Banner über Toms Kopf (der reicht etwa ±7°). |
 | Schrift | kleinste 14 px, Versalhöhe ≈ 0,7° | Microsoft nennt 0,65° bis 0,8° als gut lesbar. Vorher lag die kleinste Schrift bei 0,47°. |
+| Familienkachel | 21° breit, Mitte 54° rechts | Direkt neben der Karte (1,5° Abstand), dort wo das Plus hinzeigt. Das liegt über der bequemen Kopfdrehung von 30°, aber unter dem Maximum von 55° und erscheint nur auf Abruf. |
+| Wochenübersicht | 33° breit, Mitte 30° links | Spiegelbild der Karte: Die innere Kante liegt am linken Rand der freien Mitte. Der Kalender-Knopf sitzt darüber auf +18°, gegenüber vom Status-Chip. |
 
 **Fitts' Law** sagt, wie schwer ein Ziel zu treffen ist:
 ID = log₂(A / W + 1) Bit, mit A als Abstand zum Ziel und W als Zielbreite. Beim
@@ -116,9 +143,10 @@ Person Tom an, sind es 28°, zustimmendes Nicken im Gespräch löst also nichts
 aus. Vorher lagen zwischen beiden Fällen nur 3° (15° gegen 12°).
 
 **Mitgehen:** Alle Panels hängen an einer gemeinsamen Richtung, der zu Tom. Der
-Blick zur Karte schiebt sie nicht weg. Erst wenn der Kopf 15° über die Karte
-hinaus oder auf der anderen Seite über Tom hinaus dreht, wandern alle Panels
-weich mit.
+Blick zur Karte, zur Familienkachel oder zur Woche schiebt nichts weg. Erst wenn
+der Kopf 15° über das äußerste sichtbare Panel hinaus dreht, wandern alle Panels
+weich mit. Links zählt dabei der Kalender-Knopf mit, der während der Session
+immer sichtbar ist.
 
 [`tests/view-layout.test.ts`](tests/view-layout.test.ts) prüft die Rechnung und
 dass keine Schrift in den Panels unter 0,65° fällt.
@@ -307,7 +335,7 @@ Gilt nur am Laptop (Dev-Server und Online-Version), solange AR läuft. Auf der Q
 
 | Aktion | So geht's |
 | --- | --- |
-| Ja/Nein drücken | Mit der Maus auf den Button klicken. Der rechte Controller zeigt immer genau auf den Mauszeiger. Liegt die Karte am Rand, vorher mit Shift + Maus hindrehen. |
+| Ja/Nein, Plus, Kalender drücken | Mit der Maus auf den Button klicken. Der rechte Controller zeigt immer genau auf den Mauszeiger. Liegt die Karte am Rand, vorher mit Shift + Maus hindrehen. |
 | Kopf drehen | **Shift** gedrückt halten und die Maus bewegen (ohne Klick). |
 | Nicken / Kopfschütteln | Mit Shift + Maus zuerst nach rechts auf die Karte schauen, etwa 200 Pixel (sie liegt 28° rechts, gezählt wird bis 14° neben ihrer Mitte). Dann mit Shift zügig ein kurzes Stück (etwa 80 Pixel) runter und wieder hoch (Nicken) oder rechts-links-rechts (Schütteln). |
 | Controller-Gizmos der DevUI verschieben | **Alt** + Klicken/Ziehen, wie bisher ohne Alt. |
@@ -433,6 +461,9 @@ Moderator-Seite zeigt eine Zusammenfassung:
 - Anteil Geste / Button / Moderator
 - ignorierte Gesten
 - Notfall-Eingriffe
+
+Öffnen und Schließen von Familienkachel und Woche steht als `view_toggle` im Log
+(`{"view": "family" | "week", "open": true | false}`).
 
 `logs/` ist nicht im Git. In der Online-Version gibt es keinen Ordner, dort lädt
 „CSV erzeugen“ die Dateien herunter.

@@ -71,3 +71,29 @@ export function cardAzimuthDeg(widthPx: number): number {
   const widthDeg = angularSizeDeg(widthPx * UIKIT_PIXEL_M * CARD_SCALE, CARD_DISTANCE_M);
   return FREE_ZONE_DEG + widthDeg / 2;
 }
+
+/** Gap between the proposal card and the family tile beside it. */
+export const SIDE_GAP_DEG = 1.5;
+/** Width of the family tile in public/ui/family-day.uikitml. */
+export const FAMILY_WIDTH_PX = 300;
+/** Width of the week overview in public/ui/calendar-week.uikitml. */
+export const WEEK_WIDTH_PX = 470;
+
+/** Visual angle of a panel `widthPx` UIKit pixels wide at card scale and distance. */
+export function panelWidthDeg(widthPx: number): number {
+  return angularSizeDeg(widthPx * UIKIT_PIXEL_M * CARD_SCALE, CARD_DISTANCE_M);
+}
+
+/**
+ * Family tile: right of the proposal card, where the plus points. It lies
+ * beyond the comfortable head turn, which is acceptable because it only
+ * appears when asked for and closes with the card.
+ */
+export const FAMILY_AZIMUTH_DEG = FREE_ZONE_DEG + CARD_WIDTH_DEG + SIDE_GAP_DEG + panelWidthDeg(FAMILY_WIDTH_PX) / 2;
+
+/**
+ * Week overview: the mirror image of the cards, left of the partner. The left
+ * side is otherwise empty, so the week never covers the open question and
+ * nodding while reading it cannot answer the card.
+ */
+export const WEEK_AZIMUTH_DEG = -cardAzimuthDeg(WEEK_WIDTH_PX);

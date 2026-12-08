@@ -36,6 +36,17 @@ const de = {
   remGo: 'Los in {minutes} min',
   reminderSpeech: 'In {minutes} Minuten los!',
   bannerText: '{day}, {time}',
+  famTitle: 'Familie | {day}',
+  famFree: '{a} und {b} sind frei',
+  famClash: 'Überschneidung: {who}, {what}',
+  famClashBoth: 'Überschneidung bei {a} und {b}',
+  calButton: 'Kalender',
+  calTitle: 'Deine Woche',
+  calToday: 'Heute',
+  calDay: '{weekday} {date}.',
+  calKeyBusy: 'Termine',
+  calKeyProposal: 'Vorschlag',
+  calKeyConfirmed: 'Bestätigt',
 };
 
 export type StringKey = keyof typeof de;
@@ -72,6 +83,17 @@ const en: Strings = {
   remGo: 'Leave in {minutes} min',
   reminderSpeech: 'Leave in {minutes} minutes!',
   bannerText: '{day}, {time}',
+  famTitle: 'Family | {day}',
+  famFree: '{a} and {b} are free',
+  famClash: 'Clash: {who}, {what}',
+  famClashBoth: 'Clash for {a} and {b}',
+  calButton: 'Calendar',
+  calTitle: 'Your week',
+  calToday: 'Today',
+  calDay: '{weekday} {date}',
+  calKeyBusy: 'Appointments',
+  calKeyProposal: 'Proposal',
+  calKeyConfirmed: 'Confirmed',
 };
 
 export const strings: Record<Lang, Strings> = { de, en };

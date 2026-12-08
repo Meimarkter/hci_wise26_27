@@ -50,6 +50,7 @@ export type LogType =
   | 'gesture_detected'
   | 'gesture_ignored'
   | 'button'
+  | 'view_toggle'
   | 'decision'
   | 'moderator'
   | 'command_rejected'

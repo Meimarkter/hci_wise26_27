@@ -8,6 +8,7 @@ export const cafeScenario: Scenario = {
   id: 'cafe',
   source: 'gespraech',
   title: { de: 'Essen mit Tom', en: 'Dinner with Tom' },
+  shortTitle: { de: 'Essen', en: 'Dinner' },
   partner: 'Tom',
   initialProposal: {
     id: 'initial',
@@ -15,9 +16,40 @@ export const cafeScenario: Scenario = {
     comment: { de: 'Kalender frei', en: 'Calendar free' },
   },
   calendar: [
+    { dayOffset: 0, from: 9, to: 13, title: { de: 'Uni', en: 'Uni' } },
+    { dayOffset: 0, from: 15, to: 16.5, title: { de: 'Kaffee', en: 'Coffee' } },
     { dayOffset: 1, from: 7, to: 16, title: { de: 'Uni, Arbeit', en: 'Uni, work' } },
     { dayOffset: 2, from: 10, to: 16, title: { de: 'Uni', en: 'Uni' } },
     { dayOffset: 3, from: 10, to: 11.5, title: { de: 'Sport', en: 'Sports' } },
+  ],
+  // Shared family calendars: the counter proposal (Sat 13:00) suits everyone,
+  // Thursday 17:00 clashes with Jonas' work and Lia's swimming, Sunday with brunch.
+  family: [
+    {
+      name: 'Jonas',
+      role: { de: 'Partner', en: 'Partner' },
+      color: '#5856d6',
+      calendar: [
+        { dayOffset: 0, from: 8, to: 17, title: { de: 'Arbeit', en: 'Work' } },
+        { dayOffset: 1, from: 8, to: 17.5, title: { de: 'Arbeit', en: 'Work' } },
+        { dayOffset: 2, from: 9, to: 15, title: { de: 'Arbeit', en: 'Work' } },
+        { dayOffset: 3, from: 10, to: 12, title: { de: 'Fußball', en: 'Football' } },
+        { dayOffset: 4, from: 11, to: 14, title: { de: 'Brunch Oma', en: 'Brunch Gran' } },
+      ],
+    },
+    {
+      name: 'Lia',
+      role: { de: 'Tochter', en: 'Daughter' },
+      color: '#ff2d55',
+      calendar: [
+        { dayOffset: 0, from: 8, to: 15, title: { de: 'Kita', en: 'Nursery' } },
+        { dayOffset: 1, from: 8, to: 16, title: { de: 'Kita', en: 'Nursery' } },
+        { dayOffset: 1, from: 16.5, to: 17.5, title: { de: 'Schwimmen', en: 'Swimming' } },
+        { dayOffset: 2, from: 8, to: 15, title: { de: 'Kita', en: 'Nursery' } },
+        { dayOffset: 3, from: 15, to: 18, title: { de: 'Geburtstag', en: 'Party' } },
+        { dayOffset: 4, from: 11, to: 14, title: { de: 'Brunch Oma', en: 'Brunch Gran' } },
+      ],
+    },
   ],
   agentCounter: {
     id: 'counter',

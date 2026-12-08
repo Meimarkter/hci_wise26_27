@@ -41,3 +41,8 @@ export function formatTime(_lang: Lang, slot: Slot): string {
 export function formatWeekday(lang: Lang, slot: Slot): string {
   return weekday(lang, slot, 'long');
 }
+
+/** Day of the month of a scenario day, e.g. 5 for Thursday 2026-11-05. */
+export function dayOfMonth(dayOffset: number): number {
+  return new Date(REFERENCE_DATE_MS + dayOffset * DAY_MS).getUTCDate();
+}

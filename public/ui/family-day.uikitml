@@ -1,0 +1,75 @@
+<!-- Family tile, opened with the plus beside the proposal: the proposed day of partner and child side by side.
+     The blue band marks the proposal; the line at the bottom says whether it clashes with a family appointment.
+     Column positions, member colours and texts are set at runtime. -->
+<style>
+  .window { flex-direction: column; align-items: center; gap: 14; }
+  .card { flex-direction: column; gap: 12; width: 300; padding-top: 24; padding-bottom: 24; padding-left: 26; padding-right: 26; border-radius: 40; border-width: 1.5; border-color: #c7b8f5e6; border-bend: 0.6; background-color: #f1eef8cc; }
+  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 40; }
+  .bar { width: 60; height: 9; border-radius: 4.5; background-color: #ffffffb8; }
+  .head { flex-direction: row; align-items: center; gap: 10; }
+  .head-icon { width: 24; height: 24; color: #5856d6; }
+  .title { color: #1c1c1e; font-size: 24; font-weight: 700; }
+  .members { flex-direction: row; gap: 8; margin-left: 38; }
+  .member { width: 101; flex-direction: row; align-items: center; gap: 6; }
+  .avatar { width: 26; height: 26; border-radius: 13; align-items: center; justify-content: center; }
+  .initial { color: #ffffff; font-size: 15; font-weight: 700; }
+  .name { color: #1c1c1e; font-size: 16; font-weight: 600; }
+  .day { width: 248; height: 252; margin-top: 8; margin-bottom: 6; }
+  .grid { position-type: absolute; position-top: 0; position-left: 0; width: 248; flex-direction: column; }
+  .row { height: 36; flex-direction: row; gap: 8; }
+  .row-end { height: 0; flex-direction: row; gap: 8; }
+  .hour { width: 30; margin-top: -9; color: #636366; font-size: 14; text-align: right; }
+  .line { flex-grow: 1; height: 1.5; background-color: #1c1c1e38; }
+  .band { position-type: absolute; position-left: 38; position-right: 0; position-top: 0; height: 18; display: none; border-radius: 8; border-width: 2; border-color: #007aff; background-color: #007aff1f; }
+  .ev { position-type: absolute; position-top: 0; width: 101; height: 18; display: none; flex-direction: row; align-items: flex-start; padding-left: 8; padding-right: 6; border-radius: 8; overflow: hidden; }
+  .col-0 { position-left: 38; }
+  .col-1 { position-left: 147; }
+  .ev-text { font-size: 15; font-weight: 600; }
+  .status { flex-direction: row; align-items: center; gap: 8; padding-top: 10; padding-bottom: 10; padding-left: 12; padding-right: 12; border-radius: 16; }
+  .status-icon { width: 20; height: 20; }
+  .status-text { width: 196; font-size: 16; font-weight: 600; }
+</style>
+<div class="window">
+  <div class="card">
+    <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-card.webp" />
+    <div class="head">
+      <Users class="head-icon"></Users>
+      <span id="fam-title" class="title">-</span>
+    </div>
+    <div class="members">
+      <div class="member">
+        <div id="fam-avatar-0" class="avatar"><span id="fam-initial-0" class="initial">-</span></div>
+        <span id="fam-name-0" class="name">-</span>
+      </div>
+      <div class="member">
+        <div id="fam-avatar-1" class="avatar"><span id="fam-initial-1" class="initial">-</span></div>
+        <span id="fam-name-1" class="name">-</span>
+      </div>
+    </div>
+    <div class="day">
+      <div class="grid">
+        <div class="row"><span class="hour">8</span><div class="line"></div></div>
+        <div class="row"><span class="hour">10</span><div class="line"></div></div>
+        <div class="row"><span class="hour">12</span><div class="line"></div></div>
+        <div class="row"><span class="hour">14</span><div class="line"></div></div>
+        <div class="row"><span class="hour">16</span><div class="line"></div></div>
+        <div class="row"><span class="hour">18</span><div class="line"></div></div>
+        <div class="row"><span class="hour">20</span><div class="line"></div></div>
+        <div class="row-end"><span class="hour">22</span><div class="line"></div></div>
+      </div>
+      <div id="fam-band" class="band"></div>
+      <div id="fam-0-ev-0" class="ev col-0"><span id="fam-0-ev-0-text" class="ev-text">-</span></div>
+      <div id="fam-0-ev-1" class="ev col-0"><span id="fam-0-ev-1-text" class="ev-text">-</span></div>
+      <div id="fam-0-ev-2" class="ev col-0"><span id="fam-0-ev-2-text" class="ev-text">-</span></div>
+      <div id="fam-1-ev-0" class="ev col-1"><span id="fam-1-ev-0-text" class="ev-text">-</span></div>
+      <div id="fam-1-ev-1" class="ev col-1"><span id="fam-1-ev-1-text" class="ev-text">-</span></div>
+      <div id="fam-1-ev-2" class="ev col-1"><span id="fam-1-ev-2-text" class="ev-text">-</span></div>
+    </div>
+    <div id="fam-status" class="status">
+      <CircleCheck id="fam-ok-icon" class="status-icon"></CircleCheck>
+      <TriangleAlert id="fam-warn-icon" class="status-icon"></TriangleAlert>
+      <span id="fam-status-text" class="status-text">-</span>
+    </div>
+  </div>
+  <div class="bar"></div>
+</div>

@@ -26,16 +26,29 @@ export interface CalendarEntry {
   title: Localized;
 }
 
+/** A family member whose calendar is shared with the test person (family tile next to the proposal). */
+export interface FamilyMember {
+  name: string;
+  role: Localized;
+  /** Avatar and appointment colour on the family tile (#rrggbb). */
+  color: string;
+  calendar: CalendarEntry[];
+}
+
 export type ScenarioSource = 'gespraech' | 'plakat' | 'email' | 'whatsapp';
 
 export interface Scenario {
   id: string;
   source: ScenarioSource;
   title: Localized;
+  /** Short title for the narrow day columns of the week overview. */
+  shortTitle: Localized;
   partner: string;
   initialProposal: Proposal;
   /** The test person's appointments in the scenario week, for the day view on the proposal card. */
   calendar: CalendarEntry[];
+  /** Partner and child, shown side by side on the family tile (exactly two columns). */
+  family: FamilyMember[];
   agentCounter: Proposal;
   alternatives: Proposal[];
   freeTextComment: Localized;

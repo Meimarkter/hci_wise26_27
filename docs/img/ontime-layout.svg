@@ -5,7 +5,7 @@
 
   <!-- horizon and degree ticks -->
   <line x1="40" y1="210" x2="780" y2="210" stroke="#9ca3af" stroke-dasharray="3 5"/>
-  <text x="48" y="204" font-size="12" fill="#6b7280">Horizont 0°</text>
+  <text x="311" y="204" font-size="11" fill="#6b7280">Horizont 0°</text>
   <g font-size="12" fill="#6b7280" text-anchor="middle">
     <text x="114" y="408">-40°</text><text x="188" y="408">-30°</text><text x="262" y="408">-20°</text><text x="336" y="408">-10°</text>
     <text x="410" y="408">0°</text><text x="484" y="408">10°</text><text x="558" y="408">20°</text><text x="632" y="408">30°</text><text x="706" y="408">40°</text>
@@ -41,6 +41,18 @@
   <text x="617" y="286" font-size="12" fill="#3a3a3c" text-anchor="middle">kleinste Schrift ≥ 0,7°</text>
   <rect x="586" y="343" width="62" height="6" rx="3" fill="#c7ccd3"/>
 
+  <!-- week overview on demand: mirror image of the card, left of the free zone; calendar button above it -->
+  <rect x="150" y="101" width="74" height="16" rx="8" fill="#eef0f3" stroke="#007aff"/>
+  <text x="187" y="113" font-size="11" fill="#1c1c1e" text-anchor="middle">Kalender +18°</text>
+  <rect x="64" y="171" width="242" height="168" rx="18" fill="#eef0f3" fill-opacity="0.7" stroke="#007aff" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="185" y="230" font-size="16" font-weight="700" fill="#1c1c1e" text-anchor="middle">Woche</text>
+  <text x="185" y="252" font-size="12" fill="#3a3a3c" text-anchor="middle">auf Abruf, 33° breit</text>
+  <text x="185" y="270" font-size="12" fill="#3a3a3c" text-anchor="middle">Spiegelbild der Karte</text>
+
+  <!-- family tile on demand, right next to the card (43° to 65°, cut off at the edge of this sketch) -->
+  <path d="M 780 176 L 744 176 Q 732 176 732 188 L 732 322 Q 732 334 744 334 L 780 334" fill="#f1eef8" stroke="#5856d6" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="757" y="255" font-size="12" font-weight="700" fill="#3b3a9e" text-anchor="middle" transform="rotate(-90 757 255)">Familie (Plus) →</text>
+
   <!-- amplitude -->
   <line x1="410" y1="368" x2="611" y2="368" stroke="#007aff" stroke-width="2"/>
   <path d="M 617 368 L 607 363 L 607 373 Z" fill="#007aff"/>
@@ -48,9 +60,8 @@
   <text x="514" y="361" font-size="13" font-weight="700" fill="#0058c4" text-anchor="middle">A = 28°</text>
 
   <!-- Fitts -->
-  <rect x="52" y="300" width="232" height="78" rx="10" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="66" y="322" font-size="13" font-weight="700" fill="#111827">Fitts: ID = log₂(A / W + 1)</text>
-  <text x="66" y="342" font-size="12" fill="#374151">= log₂(28 / 28 + 1) = 1 bit</text>
-  <text x="66" y="362" font-size="12" fill="#374151">„auf die Karte schauen“: Kopf</text>
-  <text x="66" y="376" font-size="12" fill="#374151">innerhalb W / 2 = 14° der Mitte</text>
+  <rect x="536" y="36" width="236" height="60" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="548" y="54" font-size="13" font-weight="700" fill="#111827">Fitts: ID = log₂(A / W + 1) = 1 bit</text>
+  <text x="548" y="71" font-size="12" fill="#374151">„auf die Karte schauen“: Kopf innerhalb</text>
+  <text x="548" y="86" font-size="12" fill="#374151">W / 2 = 14° der Kartenmitte</text>
 </svg>

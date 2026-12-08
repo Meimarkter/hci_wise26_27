@@ -46,6 +46,7 @@ export class FlowController {
   start(): void {
     this.bridge.onCommand((c) => this.onCommand(c));
     this.overlay.onButton((id) => this.onButton(id));
+    this.overlay.onView((view, open) => this.log('view_toggle', { view, open }));
     gestureHub.activeCard = () => this.overlay.activeCardObject();
     gestureHub.listeners.add((g) => this.onGesture(g));
     this.world.visibilityState.subscribe((v) => {

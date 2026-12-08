@@ -1,0 +1,13 @@
+<!-- Calendar button, top left, the mirror image of the status chip. Opens the week overview right below it.
+     Label and colours (blue fill while the week is open) are set at runtime. -->
+<style>
+  .pill { flex-direction: row; align-items: center; gap: 10; padding-top: 10; padding-bottom: 10; padding-left: 16; padding-right: 20; border-radius: 30; border-width: 1.5; border-color: #007affb3; border-bend: 0.6; background-color: #eef0f3cc; cursor: pointer; }
+  .sheen { position-type: absolute; position-top: 0; position-left: 0; width: 100%; height: 100%; border-radius: 30; }
+  .icon { width: 24; height: 24; color: #007aff; }
+  .text { color: #1c1c1e; font-size: 20; font-weight: 600; }
+</style>
+<div id="cal-btn" class="pill">
+  <img object-fit="cover" class="sheen" src="ui/img/glass-sheen-wide.webp" />
+  <CalendarDays id="cal-btn-icon" class="icon"></CalendarDays>
+  <span id="cal-btn-text" class="text">-</span>
+</div>
