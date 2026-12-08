@@ -40,7 +40,8 @@ describe('cafe scenario', () => {
     expect(cafeScenario.source).toBe('gespraech');
     expect(cafeScenario.initialProposal.slot).toEqual({ dayOffset: 1, hour: 17, minute: 0 });
     expect(cafeScenario.agentCounter.slot).toEqual({ dayOffset: 3, hour: 13, minute: 0 });
-    expect(cafeScenario.busyTomorrow).toEqual([[7, 16]]);
+    const tomorrow = cafeScenario.calendar.filter((e) => e.dayOffset === 1);
+    expect(tomorrow.map((e) => [e.from, e.to])).toEqual([[7, 16]]);
     expect(cafeScenario.alternatives.map((a) => a.id)).toEqual(['original', 'sun-12', 'fri-19']);
     expect(cafeScenario.negotiation.candidates).toEqual(['Pizza Roma', 'Sushi Go', 'Thai Lotus']);
     expect(cafeScenario.negotiation.result.place).toBe('Thai Lotus');

@@ -14,13 +14,17 @@ export const cafeScenario: Scenario = {
     slot: { dayOffset: 1, hour: 17, minute: 0 },
     comment: { de: 'Kalender frei', en: 'Calendar free' },
   },
-  busyTomorrow: [[7, 16]],
+  calendar: [
+    { dayOffset: 1, from: 7, to: 16, title: { de: 'Uni, Arbeit', en: 'Uni, work' } },
+    { dayOffset: 2, from: 10, to: 16, title: { de: 'Uni', en: 'Uni' } },
+    { dayOffset: 3, from: 10, to: 11.5, title: { de: 'Sport', en: 'Sports' } },
+  ],
   agentCounter: {
     id: 'counter',
     slot: { dayOffset: 3, hour: 13, minute: 0 },
     comment: {
-      de: 'Morgen ab 7 Uhr unterwegs, 9 h Termine am Stück.',
-      en: 'Out from 7 am tomorrow, 9 h of back-to-back appointments.',
+      de: 'Morgen 9 h Termine am Stück.',
+      en: 'Tomorrow 9 h of back-to-back appointments.',
     },
   },
   alternatives: [

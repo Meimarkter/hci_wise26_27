@@ -22,7 +22,6 @@
   .line { color: #3a3a3c; font-size: 19; }
   .muted { color: #636366; font-size: 18; }
   .lock { width: 20; height: 20; color: #636366; }
-  .confirm { color: #1c1c1e; font-size: 22; font-weight: 600; }
   .buttons { flex-direction: row; gap: 14; }
   .btn { flex-grow: 1; }
   .btn-icon { width: 24; height: 24; }
@@ -56,7 +55,6 @@
         <div class="box-head"><Lock class="lock"></Lock><span id="private-title" class="box-title">-</span></div>
         <span id="private-body" class="muted">-</span>
       </div>
-      <span id="neg-confirm" class="confirm">-</span>
       <div id="neg-buttons" class="buttons">
         <Button id="btn-yes" class="btn" variant="primary">
           <ButtonIcon><Check class="btn-icon"></Check></ButtonIcon>

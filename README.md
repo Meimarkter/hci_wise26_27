@@ -47,7 +47,7 @@ Antworten dreht sie den Kopf zur Karte (die Fotos unten zeigen diesen Blick).
   </tr>
   <tr>
     <td><b>1. Erkennen.</b> OnTime erkennt im Gespräch „Essen mit Tom, morgen 17:00“ und prüft den Kalender: frei.</td>
-    <td><b>2. Mitdenken.</b> Warm getöntes Glas mit Bernstein-Rand heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Antwort per Nicken/Kopfschütteln oder Ja/Nein.</td>
+    <td><b>2. Mitdenken.</b> Warm getöntes Glas mit Bernstein-Rand heißt „Hinweis“: Morgen sind schon 9 h Termine am Stück, lieber Samstag 13:00? Darunter steht der vorgeschlagene Tag senkrecht von 8 bis 22 Uhr: eigene Termine bernsteinfarben, der Vorschlag blau. Antwort per Nicken/Kopfschütteln oder Ja/Nein.</td>
   </tr>
   <tr>
     <td><img src="docs/img/ontime-listen.jpg" alt="Zuhören nach Nein"></td>
@@ -71,13 +71,14 @@ Antworten dreht sie den Kopf zur Karte (die Fotos unten zeigen diesen Blick).
   </tr>
   <tr>
     <td><b>5. Erinnerung.</b> Nach dem Zeitsprung („Donnerstag, 16:30“) zeigt OnTime, wann man losgehen muss.</td>
-    <td><b>Gesamtbild.</b> Blick auf Tom (Schreibtisch): Das Zeit-Banner erscheint kurz über seinem Kopf, Status-Chip und Karte stehen rechts daneben, die Mitte bleibt frei.</td>
+    <td><b>Gesamtbild.</b> Blick auf Tom am Tisch: Das Zeit-Banner erscheint kurz über seinem Kopf, Status-Chip und Karte stehen rechts daneben, die Mitte bleibt frei.</td>
   </tr>
 </table>
 
-Die Fotos stammen aus dem Quest-Emulator am Laptop. Dort steht ein virtueller
-Raum hinter den Karten; auf der Quest scheint stattdessen die echte Umgebung
-durch das Glas. Tom sitzt in diesen Bildern dort, wo der Schreibtisch steht.
+Die Fotos stammen aus dem Quest-Emulator am Laptop. Dort sitzt man in einem
+virtuellen Raum an einem kleinen Tisch, Tom sitzt als Figur gegenüber (siehe
+[Gesprächsraum im Emulator](#gesprächsraum-im-emulator)). Auf der Quest scheint
+stattdessen die echte Umgebung durch das Glas.
 
 ## Anordnung im Sichtfeld
 
@@ -311,21 +312,31 @@ Gilt nur am Laptop (Dev-Server und Online-Version), solange AR läuft. Auf der Q
 | Nicken / Kopfschütteln | Mit Shift + Maus zuerst nach rechts auf die Karte schauen, etwa 200 Pixel (sie liegt 28° rechts, gezählt wird bis 14° neben ihrer Mitte). Dann mit Shift zügig ein kurzes Stück (etwa 80 Pixel) runter und wieder hoch (Nicken) oder rechts-links-rechts (Schütteln). |
 | Controller-Gizmos der DevUI verschieben | **Alt** + Klicken/Ziehen, wie bisher ohne Alt. |
 
-**Beispielraum statt Passthrough:** Im Emulator gibt es kein Kamerabild. Damit
-der Hintergrund in AR nicht leer ist, lädt der Emulator einen virtuellen Raum
-(`home_office`, eingestellt in `iwsdk.config.json` unter `dev.emulator.environment`).
-Der Raum ist nur nach „AR starten“ zu sehen und betrifft die Quest nicht. Er ist
-auch gut, um den Glas-Look zu prüfen: Dunkle Möbel und die Lampe hinter den
-Karten sind der schwierigste Fall für die Lesbarkeit.
+#### Gesprächsraum im Emulator
 
-- **Umschalten oder ausschalten:** In der Leiste oben im Emulator-Fenster auf
-  den Knopf **„Select emulated environment“** klicken (der Name erscheint
-  beim Darüberfahren mit der Maus). Dort einen anderen Raum wählen
-  oder ganz unten **„None“** zum Ausschalten. Der Emulator merkt sich die Wahl.
-- **Dauerhaft ändern:** In `iwsdk.config.json` den Wert von `environment` ändern
-  (z. B. `open_office`, `conference_room`, `kitchen`, `sunlit_living_room`) oder
-  die Zeile löschen. Ohne die Zeile gibt es auch den Knopf nicht. Der Dev-Server
-  lädt die Änderung von selbst neu.
+Im Emulator gibt es kein Kamerabild. Damit das Gespräch trotzdem echt wirkt,
+lädt die App einen eigenen virtuellen Raum: Man sitzt an einem kleinen Tisch
+(Augenhöhe 1,2 m), und gegenüber sitzt Tom als Figur, etwa 1,2 m entfernt, genau
+in der freien Mitte des Sichtfelds. Er atmet, bewegt leicht den Kopf und
+blinzelt. Dahinter stehen ein Bücherregal, links Fenster und Schreibtisch, rechts
+hinter den Karten ein Sofa. Der Raum ist nur nach „AR starten“ zu sehen und
+betrifft die Quest nicht; dort sitzt der echte Tom.
+
+- **So funktioniert es:** `iwsdk.config.json` lädt zuerst den Standardraum
+  `home_office` (`dev.emulator.environment`). Gleich danach ersetzt
+  [`src/dev/emulator-room.ts`](src/dev/emulator-room.ts) ihn durch den
+  Gesprächsraum und setzt den Kopf auf Sitzhöhe, auch bei jedem neuen AR-Start.
+  Klappt das nicht, bleibt der Standardraum (Warnung in der Konsole).
+- **Raum ändern:** Möbel und Figur stehen in
+  [`tools/emulator-room/ontime-table.room.ts`](tools/emulator-room/ontime-table.room.ts).
+  Danach `node tools/emulator-room.mjs` ausführen. Das Skript setzt den Raum mit
+  den Bausteinen des Emulators (IWER-Raumkit) zu
+  `public/emulator/ontime-table.glts` zusammen. Nach einem IWSDK-Update das
+  Skript ebenfalls einmal laufen lassen.
+- **Anderen Raum ansehen:** In der Leiste oben im Emulator-Fenster auf
+  **„Select emulated environment“** klicken und einen Standardraum wählen oder
+  **„None“**. Beim Neuladen kommt der Gesprächsraum zurück. Ganz abschalten:
+  den Aufruf `installEmulatorRoom()` in `src/index.ts` entfernen.
 
 ### 3b. Mit der Quest 3 testen
 
@@ -448,6 +459,8 @@ npm run preview     # den Build lokal ansehen
 | Laptop ↔ Brille, Logging | `src/net/`, `server/termini-relay-plugin.ts`, `moderator/` |
 | Online-Version (ohne Dev-Server) | `src/net/channel.ts`, `moderator/static-relay.ts`, `.github/workflows/pages.yml` |
 | Maussteuerung im Emulator | `src/dev/emulator-mouse.ts` |
+| Tagesansicht auf der Vorschlagskarte | `src/overlays/day-view.ts`, Termine der Testperson in `src/scenario/cafe.ts` (`calendar`) |
+| Gesprächsraum im Emulator (Tisch, Tom) | `src/dev/emulator-room.ts`, `tools/emulator-room/`, `tools/emulator-room.mjs` |
 
 **Alter Name im Code:** Sichtbar heißt alles OnTime. Intern heißen noch der
 Relay (`server/termini-relay-plugin.ts`), die Nachrichten zwischen Laptop und

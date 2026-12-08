@@ -12,7 +12,8 @@ import type { FlowState, Phase } from '../flow/flow-machine.js';
 import { formatDay, formatTime, formatWeekday } from '../i18n/format.js';
 import { type StringKey, t } from '../i18n/strings.js';
 import { departureTime, minutesBetween, timeSkipTime } from '../scenario/time.js';
-import type { Scenario } from '../scenario/types.js';
+import type { Proposal, Scenario } from '../scenario/types.js';
+import { type Block, MAX_DAY_ENTRIES, dayBlock, entriesOn, proposalBlock } from './day-view.js';
 import { LazyFollow } from './overlay-components.js';
 import {
   BANNER_ELEVATION_DEG,
@@ -117,9 +118,6 @@ const BUTTONS: Array<[PanelId, string, ButtonId]> = [
  * route from Uni to Thai Lotus baked in (public/ui/img/map-route.webp).
  */
 const COLORS = {
-  cell: '#1c1c1e1a',
-  busy: '#ff9f0a',
-  proposed: '#007aff',
   haloA: '#007aff',
   haloB: '#5ac8fa',
   // #rrggbbaa: the chip rim stays slightly see-through like the other glass edges.
@@ -324,11 +322,9 @@ export class OverlayManager {
     this.el('status-chip', 'chip-root')?.setProperties({
       borderColor: this.phase === 'done' ? COLORS.chipIdle : COLORS.chipActive,
     });
-    this.text('start', 'start-body', 'startBody');
     this.text('start', 'btn-start-label', 'startButton');
 
     const initial = s.initialProposal.slot;
-    this.text('card-detect', 'detect-eyebrow', 'detectEyebrow');
     this.raw('card-detect', 'detect-title', s.title[lang]);
     this.text('card-detect', 'detect-time', 'detectWhen', {
       day: formatDay(lang, initial),
@@ -342,26 +338,20 @@ export class OverlayManager {
       const when = `${formatDay(lang, proposal.slot)}, ${formatTime(lang, proposal.slot)}`;
       const label = proposal.label == null ? when : `${proposal.label[lang]} | ${when}`;
       if (isCounter) {
-        this.text('card-think', 'think-eyebrow', 'thinkEyebrow');
         this.text('card-think', 'think-title', 'thinkCounterTitle', {
           day: formatDay(lang, proposal.slot),
           time: formatTime(lang, proposal.slot),
         });
-        this.raw('card-think', 'think-body', proposal.comment[lang]);
       } else {
-        this.text('card-think', 'think-eyebrow', 'thinkAltEyebrow');
-        this.text('card-think', 'think-title', 'thinkAltTitle', { label });
-        this.text('card-think', 'think-body', 'thinkAltBody', { label, comment: proposal.comment[lang] });
+        this.text('card-think', 'think-title', 'thinkAltTitle', { label: label.charAt(0).toUpperCase() + label.slice(1) });
       }
-      this.el('card-think', 'load')?.setProperties({ display: isCounter ? 'flex' : 'none' });
+      this.raw('card-think', 'think-body', proposal.comment[lang]);
+      this.renderDay(proposal);
     }
-    this.renderLoad();
-    this.text('card-think', 'think-hint', 'gestureHint');
     this.text('card-think', 'btn-yes-label', 'btnYes');
     this.text('card-think', 'btn-no-label', 'btnNo');
 
     this.text('card-listen', 'listen-title', 'listenTitle');
-    this.text('card-listen', 'listen-body', 'listenBody');
 
     const confirmed = flow?.confirmed?.slot ?? s.agentCounter.slot;
     const result = s.negotiation.result;
@@ -380,7 +370,6 @@ export class OverlayManager {
     this.text('card-negotiate', 'shared-budget', 'sharedBudget', { budget: result.budget[lang] });
     this.text('card-negotiate', 'private-title', 'privateTitle');
     this.text('card-negotiate', 'private-body', 'privateBody');
-    this.text('card-negotiate', 'neg-confirm', 'negConfirm');
     this.text('card-negotiate', 'btn-yes-label', 'btnYes');
     this.text('card-negotiate', 'btn-no-label', 'btnNo');
 
@@ -411,16 +400,20 @@ export class OverlayManager {
     });
   }
 
-  private renderLoad(): void {
-    const s = this.scenario;
-    const hours = s.busyTomorrow.reduce((sum, [from, to]) => sum + (to - from), 0);
-    this.text('card-think', 'load-label', 'loadLabel', { hours: String(hours) });
-    for (let h = 7; h <= 21; h++) {
-      const busy = s.busyTomorrow.some(([from, to]) => h >= from && h < to);
-      const proposed = h === s.initialProposal.slot.hour;
-      this.el('card-think', `load-h${h}`)?.setProperties({
-        backgroundColor: proposed ? COLORS.proposed : busy ? COLORS.busy : COLORS.cell,
-      });
+  /** Vertical day view of the proposed day: appointments in amber, the proposal in blue. */
+  private renderDay(proposal: Proposal): void {
+    const lang = appState.lang;
+    const place = (id: string, block: Block | null) =>
+      this.el('card-think', id)?.setProperties(
+        block == null ? { display: 'none' } : { display: 'flex', positionTop: block.top, height: block.height },
+      );
+    const entries = entriesOn(this.scenario.calendar, proposal.slot.dayOffset);
+    for (let i = 0; i < MAX_DAY_ENTRIES; i++) {
+      const entry = entries[i];
+      place(`day-ev-${i}`, entry == null ? null : dayBlock(entry.from, entry.to));
+      if (entry != null) this.raw('card-think', `day-ev-${i}-text`, entry.title[lang]);
     }
+    place('day-prop', proposalBlock(proposal.slot));
+    this.raw('card-think', 'day-prop-text', proposal.label?.[lang] ?? this.scenario.title[lang]);
   }
 }

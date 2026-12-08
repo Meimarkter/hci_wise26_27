@@ -25,8 +25,8 @@ describe('strings', () => {
   });
 
   it('t_replaces_vars', () => {
-    const text = t('de', 'thinkAltBody', { comment: 'Frei' });
-    expect(text).toBe('Frei. Passt das?');
+    const text = t('de', 'thinkCounterTitle', { day: 'Samstag', time: '13:00' });
+    expect(text).toBe('Lieber Samstag, 13:00?');
     expect(text).not.toContain('{');
   });
 });

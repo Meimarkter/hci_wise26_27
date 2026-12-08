@@ -18,6 +18,14 @@ export interface Proposal {
   comment: Localized;
 }
 
+/** An appointment already in the test person's calendar (hours as decimals, 11.5 = 11:30). */
+export interface CalendarEntry {
+  dayOffset: number;
+  from: number;
+  to: number;
+  title: Localized;
+}
+
 export type ScenarioSource = 'gespraech' | 'plakat' | 'email' | 'whatsapp';
 
 export interface Scenario {
@@ -26,8 +34,8 @@ export interface Scenario {
   title: Localized;
   partner: string;
   initialProposal: Proposal;
-  /** Busy hour ranges [from, to) on the initially proposed day. */
-  busyTomorrow: Array<[number, number]>;
+  /** The test person's appointments in the scenario week, for the day view on the proposal card. */
+  calendar: CalendarEntry[];
   agentCounter: Proposal;
   alternatives: Proposal[];
   freeTextComment: Localized;

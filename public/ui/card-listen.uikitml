@@ -8,7 +8,6 @@
   .icon { width: 36; height: 36; color: #ffffff; }
   .text { flex-direction: column; gap: 6; width: 248; }
   .title { color: #1c1c1e; font-size: 28; font-weight: 700; }
-  .body { color: #3a3a3c; font-size: 21; }
 </style>
 <div class="window">
   <div class="card">
@@ -16,7 +15,6 @@
     <div id="listen-mic" class="halo"><Mic class="icon"></Mic></div>
     <div class="text">
       <span id="listen-title" class="title">-</span>
-      <span id="listen-body" class="body">-</span>
     </div>
   </div>
   <div class="bar"></div>

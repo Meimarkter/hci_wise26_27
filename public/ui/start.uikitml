@@ -7,7 +7,6 @@
   .head { flex-direction: row; align-items: center; gap: 16; }
   .app-icon { width: 76; height: 76; }
   .title { color: #1c1c1e; font-size: 42; font-weight: 700; }
-  .body { color: #3a3a3c; font-size: 22; }
   .btn-icon { width: 26; height: 26; }
   .btn-label { font-size: 22; font-weight: 600; }
 </style>
@@ -18,7 +17,6 @@
       <img class="app-icon" src="ui/img/ontime-icon.webp" />
       <span id="start-title" class="title">OnTime</span>
     </div>
-    <span id="start-body" class="body">-</span>
     <Button id="btn-start" variant="primary">
       <ButtonIcon><RectangleGoggles class="btn-icon"></RectangleGoggles></ButtonIcon>
       <ButtonLabel id="btn-start-label" class="btn-label">-</ButtonLabel>
